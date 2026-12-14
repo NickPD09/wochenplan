@@ -207,6 +207,8 @@ button.reset.arm{color:var(--warn);border-color:var(--warn)}
 .chart svg{display:block;width:100%;min-width:420px;height:auto}
 .chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .chart .lbl{fill:var(--fg);font-size:10px}
+.chart{background:var(--panel2);border-radius:12px;padding:8px 4px}
+.chart .pv{fill:var(--panel);font-size:11px;font-weight:700}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
 .legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
@@ -943,23 +945,26 @@ $("cards").addEventListener("click",e=>{const b=e.target.closest("[data-grade]")
 function chartHTML(){
   const rows=DATA.concat(st._custom||[]).filter(c=>gOf(c.id).exp||gOf(c.id).real).sort((a,b)=>a.due.localeCompare(b.due));
   if(!rows.length)return '<p class="note">Noch keine Noten. Hak alle Schritte eines Fachs ab, dann wirst du nach deiner Erwartung gefragt. Die echte Note trägst du später auf der Karte ein.</p>';
-  const W=640,H=260,L=112,R=20,T=18,B=46,n=rows.length;
-  const x=i=>n===1?(L+W-R)/2:L+i*(W-L-R)/(n-1),y=g=>T+(g-1)*(H-T-B)/4;
-  let svg='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Leistungskurve">';
-  for(let g=1;g<=5;g++)svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--line)"/><text x="'+(L-10)+'" y="'+(y(g)+4)+'" text-anchor="end">'+g+" "+["","Sehr gut","Gut","Befriedig.","Genügend","Nicht gen."][g]+"</text>";
-  const line=(k,col,dash)=>{
-    const pts=rows.map((c,i)=>gOf(c.id)[k]?[x(i),y(gOf(c.id)[k])]:null).filter(Boolean);
-    let o=pts.length>1?'<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round"'+(dash?' stroke-dasharray="6 5"':"")+' points="'+pts.map(p=>p.join(",")).join(" ")+'"/>':"";
-    return o+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+col+'" stroke="var(--panel)" stroke-width="2"/>').join("");
-  };
-  svg+=line("exp","var(--muted)",true)+line("real","var(--hot)",false);
-  rows.forEach((c,i)=>{const d=new Date(c.due+"T00:00");svg+='<text class="lbl" x="'+x(i)+'" y="'+(H-B+18)+'" text-anchor="middle">'+esc(c.b)+'</text><text x="'+x(i)+'" y="'+(H-B+32)+'" text-anchor="middle">'+dm(d)+"</text>"});
+  const W=640,H=280,L=104,R=24,T=20,B=50,n=rows.length;
+  const x=i=>n===1?(L+W-R)/2:L+i*(W-L-R)/(n-1),y=g=>T+(g-1)*(H-T-B)/4,band=(H-T-B)/4;
+  // weiche Kurve (Catmull-Rom → Bézier)
+  const path=p=>p.length<2?"":"M"+p[0].join(",")+p.slice(1).map((q,k)=>{const a=p[k-1]||p[k],b=p[k],d=p[k+2]||q;return" C"+(b[0]+(q[0]-a[0])/6)+","+(b[1]+(q[1]-a[1])/6)+" "+(q[0]-(d[0]-b[0])/6)+","+(q[1]-(d[1]-b[1])/6)+" "+q.join(",")}).join("");
+  let svg='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Leistungskurve"><defs><linearGradient id="cgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
+  for(let g=1;g<=5;g++)svg+='<rect x="'+L+'" y="'+(y(g)-band/2)+'" width="'+(W-L-R)+'" height="'+band+'" fill="var(--g'+g+')" opacity=".07"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="'+(L-12)+'" y="'+(y(g)+4)+'" text-anchor="end"><tspan fill="var(--g'+g+')" font-weight="700">'+g+"</tspan> "+["","Sehr gut","Gut","Befriedig.","Genügend","Nicht gen."][g]+"</text>";
+  const pts=k=>rows.map((c,i)=>gOf(c.id)[k]?[x(i),y(gOf(c.id)[k]),gOf(c.id)[k],c]:null).filter(Boolean);
+  const pe=pts("exp"),pr=pts("real"),xy=p=>p.map(q=>[q[0],q[1]]);
+  if(pr.length>1)svg+='<path d="'+path(xy(pr))+" L"+pr[pr.length-1][0]+","+(H-B)+" L"+pr[0][0]+","+(H-B)+' Z" fill="url(#cgA)"/>';
+  if(pe.length>1)svg+='<path d="'+path(xy(pe))+'" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>';
+  if(pr.length>1)svg+='<path d="'+path(xy(pr))+'" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>';
+  svg+=pe.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="var(--panel)" stroke="var(--muted)" stroke-width="2"><title>'+esc(p[3].t)+": erwartet "+p[2]+"</title></circle>").join("");
+  svg+=pr.map(p=>'<g><title>'+esc(p[3].t)+": echt "+p[2]+'</title><circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="var(--g'+p[2]+')" stroke="var(--panel)" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" class="pv">'+p[2]+"</text></g>").join("");
+  rows.forEach((c,i)=>{const d=new Date(c.due+"T00:00");svg+='<text class="lbl" x="'+x(i)+'" y="'+(H-B+22)+'" text-anchor="middle">'+esc(c.b)+'</text><text x="'+x(i)+'" y="'+(H-B+36)+'" text-anchor="middle">'+dm(d)+"</text>"});
   svg+="</svg>";
   const both=rows.filter(c=>gOf(c.id).exp&&gOf(c.id).real),reals=rows.filter(c=>gOf(c.id).real),exps=rows.filter(c=>gOf(c.id).exp);
   const avg=a=>a.length?(a.reduce((s,v)=>s+v,0)/a.length).toFixed(1).replace(".",","):"–";
   const diff=both.length?both.reduce((s,c)=>s+gOf(c.id).real-gOf(c.id).exp,0)/both.length:null;
   const verdict=diff===null?"–":Math.abs(diff)<.25?"passt":diff>0?"zu optimistisch":"zu streng";
-  return '<div class="legend"><span><i style="background:var(--muted)"></i>erwartet</span><span><i style="background:var(--hot)"></i>echte Note</span></div>'+
+  return '<div class="legend"><span><i style="background:var(--muted)"></i>erwartet (gestrichelt)</span><span><i style="background:var(--accent)"></i>echte Note</span></div>'+
     '<div class="chart">'+svg+"</div>"+
     '<div class="gstats"><div><b>'+avg(reals.map(c=>gOf(c.id).real))+"</b>Ø echte Note</div><div><b>"+avg(exps.map(c=>gOf(c.id).exp))+"</b>Ø erwartet</div><div><b>"+both.filter(c=>gOf(c.id).exp===gOf(c.id).real).length+"/"+both.length+'</b>genau getroffen</div><div><b class="t">'+verdict+"</b>deine Einschätzung</div></div>"+
     '<table class="gtable"><tr><th>Eintrag</th><th>Datum</th><th>Erwartet</th><th>Echt</th></tr>'+rows.map(c=>{const g=gOf(c.id),d=new Date(c.due+"T00:00");return"<tr><td>"+esc(c.t)+"</td><td>"+dm(d)+"</td><td>"+(g.exp||"–")+"</td><td>"+(g.real||"–")+"</td></tr>"}).join("")+"</table>";
