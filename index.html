@@ -877,8 +877,8 @@ function chartHTML(){
   if(!rows.length)return '<p class="note">Noch keine Noten. Hak alle Schritte eines Fachs ab, dann wirst du nach deiner Erwartung gefragt. Die echte Note trägst du später auf der Karte ein.</p>';
   const W=640,H=280,L=104,R=24,T=20,B=50,n=rows.length;
   const x=i=>n===1?(L+W-R)/2:L+i*(W-L-R)/(n-1),y=g=>T+(g-1)*(H-T-B)/4,band=(H-T-B)/4;
-  // weiche Kurve (Catmull-Rom → Bézier)
-  const path=p=>p.length<2?"":"M"+p[0].join(",")+p.slice(1).map((q,k)=>{const a=p[k-1]||p[k],b=p[k],d=p[k+2]||q;return" C"+(b[0]+(q[0]-a[0])/6)+","+(b[1]+(q[1]-a[1])/6)+" "+(q[0]-(d[0]-b[0])/6)+","+(q[1]-(d[1]-b[1])/6)+" "+q.join(",")}).join("");
+  // weiche S-Kurve: Kontrollpunkte waagrecht in der Mitte → rund, ohne Überschwingen
+  const path=p=>p.length<2?"":"M"+p[0].join(",")+p.slice(1).map((q,k)=>{const b=p[k],m=(b[0]+q[0])/2;return" C"+m+","+b[1]+" "+m+","+q[1]+" "+q.join(",")}).join("");
   let svg='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Leistungskurve"><defs><linearGradient id="cgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
   for(let g=1;g<=5;g++)svg+='<rect x="'+L+'" y="'+(y(g)-band/2)+'" width="'+(W-L-R)+'" height="'+band+'" fill="var(--g'+g+')" opacity=".07"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--line)" stroke-dasharray="2 4"/><text x="'+(L-12)+'" y="'+(y(g)+4)+'" text-anchor="end"><tspan fill="var(--g'+g+')" font-weight="700">'+g+"</tspan> "+["","Sehr gut","Gut","Befriedig.","Genügend","Nicht gen."][g]+"</text>";
   const pts=k=>rows.map((c,i)=>gOf(c.id)[k]?[x(i),y(gOf(c.id)[k]),gOf(c.id)[k],c]:null).filter(Boolean);
