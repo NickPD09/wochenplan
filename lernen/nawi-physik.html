@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Lernzettel Physik</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>body{max-width:900px;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.5;color:#222}
+h1{border-bottom:3px solid #2b6cb0}h2{color:#2b6cb0;border-bottom:1px solid #ccc;margin-top:2.5rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem .6rem;text-align:left}th{background:#ebf4ff}
+.katex-display{background:#f7fafc;padding:.6rem;border-left:4px solid #2b6cb0;overflow-x:auto}
+@media print{h2{page-break-before:auto}table,.katex-display{page-break-inside:avoid}}
+</style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<h1 id="lernzettel-physik-schwingungen-wellen-akustik">Lernzettel
+Physik: Schwingungen, Wellen, Akustik</h1>
+<p>Stand: 14.12.2026</p>
+<h2 id="schwingungen">1. Schwingungen</h2>
+<p>Eine Schwingung ist ein zeitlich periodischer Vorgang. Ein Oszillator
+braucht <strong>Rückstellkraft</strong> (treibt zur Ruhelage zurück) und
+<strong>Trägheit</strong> (schwingt über die Ruhelage hinaus).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Größe</th>
+<th>Zeichen</th>
+<th>Einheit</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Auslenkung (Elongation)</td>
+<td>x(t), y</td>
+<td>m</td>
+<td>momentaner Abstand von der Ruhelage</td>
+</tr>
+<tr class="even">
+<td>Amplitude</td>
+<td>r, A</td>
+<td>m</td>
+<td>maximale Auslenkung</td>
+</tr>
+<tr class="odd">
+<td>Periodendauer</td>
+<td>T</td>
+<td>s</td>
+<td>Zeit für eine volle Schwingung</td>
+</tr>
+<tr class="even">
+<td>Frequenz</td>
+<td>f</td>
+<td>Hz = 1/s</td>
+<td>Schwingungen pro Sekunde</td>
+</tr>
+<tr class="odd">
+<td>Kreisfrequenz</td>
+<td>ω</td>
+<td>1/s</td>
+<td>Winkelgeschwindigkeit der Zeigerdrehung</td>
+</tr>
+<tr class="even">
+<td>Nullphasenwinkel</td>
+<td>φ₀</td>
+<td>rad</td>
+<td>Phase zum Zeitpunkt t = 0</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">f = \frac{1}{T} \qquad \omega = 2\pi f =
+\frac{2\pi}{T}</span></p>
+<h3 id="harmonische-schwingung">Harmonische Schwingung</h3>
+<p>Harmonisch (sinusförmig) ist eine Schwingung, wenn das
+<strong>lineare Kraftgesetz</strong> gilt: Rückstellkraft ∝ Auslenkung
+(F = −k·x).</p>
+<p><span class="math display">x(t) = r \cdot \sin(\omega t +
+\varphi_0)</span></p>
+<p><span class="math display">v(t) = \dot{x}(t) = r\omega \cos(\omega t
++ \varphi_0) \qquad a(t) = \ddot{x}(t) = -r\omega^2 \sin(\omega t +
+\varphi_0)</span></p>
+<ul>
+<li>Ruhelage: v maximal, x = 0. Umkehrpunkt: v = 0, x = ±r.</li>
+<li>ω, f, T hängen nur von k und m ab, <strong>nicht von der
+Amplitude</strong>.</li>
+<li>Rechnen: Taschenrechner im Bogenmaß (RAD)!</li>
+</ul>
+<h3 id="pendel">Pendel</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pendel</th>
+<th>Richtgröße</th>
+<th>Frequenz</th>
+<th>Schwingungsdauer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Federpendel</td>
+<td>k (Federkonstante, N/m)</td>
+<td>f = 1/(2π)·√(k/m)</td>
+<td>T = 2π·√(m/k)</td>
+</tr>
+<tr class="even">
+<td>Fadenpendel (kleine Auslenkung)</td>
+<td>k = m·g/l</td>
+<td>f = 1/(2π)·√(g/l)</td>
+<td>T = 2π·√(l/g)</td>
+</tr>
+<tr class="odd">
+<td>Drehpendel</td>
+<td>Winkelrichtgröße k = −M/φ</td>
+<td>f = 1/(2π)·√(k/I)</td>
+<td>T = 2π·√(I/k)</td>
+</tr>
+<tr class="even">
+<td>Physisches Pendel</td>
+<td>k = m·g·s</td>
+<td>f = 1/(2π)·√(m·g·s/I)</td>
+<td>T = 2π·√(I/(m·g·s))</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Federpendel: höhere Frequenz bei härterer Feder (k groß) und
+kleinerer Masse. 4-fache Masse → doppelte T.</li>
+<li>Fadenpendel: unabhängig von Masse und Auslenkung; längerer Faden
+oder kleineres g → kleinere Frequenz. Masse kürzt sich, weil die
+Rückstellkraft (Gewichtskraft) selbst ∝ m ist.</li>
+<li>Fadenpendel ist nur für kleine Winkel harmonisch (sin φ ≈ φ).</li>
+<li>Hooke: F = −k·Δx. Sekundenpendel (T = 2 s): l = T²·g/(4π²) ≈ 0,99
+m.</li>
+<li>Drehpendel: Masse m → Trägheitsmoment I = Σ rᵢ²·mᵢ, Kraft →
+Drehmoment M, F = m·a → M = I·α.</li>
+</ul>
+<h3 id="schwingungsenergie">Schwingungsenergie</h3>
+<p>Potentielle und kinetische Energie wandeln sich periodisch ineinander
+um, die Summe bleibt konstant.</p>
+<p><span class="math display">E = E_{pot} + E_{kin} = \tfrac{1}{2}kx^2 +
+\tfrac{1}{2}mv^2 = \tfrac{1}{2}kr^2 = \tfrac{1}{2}mv_{max}^2 =
+const</span></p>
+<p><span class="math display">v_{max} = \omega \cdot r =
+r\sqrt{\frac{k}{m}}</span></p>
+<ul>
+<li>Energie ∝ Amplitude²: doppelte Amplitude → 4-fache Energie, doppelte
+v_max.</li>
+<li>Fadenpendel ohne Reibung: E = m·g·h = m·v²/2.</li>
+</ul>
+<h2 id="dämpfung-resonanz-überlagerung">2. Dämpfung, Resonanz,
+Überlagerung</h2>
+<h3 id="freie-und-gedämpfte-schwingung">Freie und gedämpfte
+Schwingung</h3>
+<p>Freie Schwingung = nach einmaligem Anstoß, schwingt mit der
+<strong>Eigenfrequenz f₀</strong>. Jede reale freie Schwingung ist
+gedämpft: Die Amplitude nimmt ab, die Frequenz bleibt konstant.</p>
+<p><span class="math display">y = r \cdot e^{-\delta t} \cdot
+\sin(\omega_D t) \qquad \omega_D = \sqrt{\omega_0^2 - \delta^2} \qquad
+\delta = \frac{b}{2m}</span></p>
+<ul>
+<li>δ … Abklingkoeffizient (1/s), b … Dämpfungskonstante, ω_D …
+erniedrigte Kreisfrequenz (kleiner als ω₀).</li>
+<li>Viskose Dämpfung: Dämpfungskraft ∝ Geschwindigkeit.</li>
+<li>Verhältnis aufeinanderfolgender Amplituden ist konstant: r₁/r₂ =
+e^(δT).</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fall</th>
+<th>Bedingung</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Schwingfall</td>
+<td>ω₀ &gt; δ</td>
+<td>Amplitude fällt exponentiell ab</td>
+</tr>
+<tr class="even">
+<td>Aperiodischer Grenzfall</td>
+<td>ω₀ = δ</td>
+<td>schnellste Rückkehr ohne Schwingung (Stoßdämpfer)</td>
+</tr>
+<tr class="odd">
+<td>Kriechfall</td>
+<td>ω₀ &lt; δ</td>
+<td>kriecht langsam in die Ruhelage zurück</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Selbsterregte Schwingung:</strong> Der Schwinger steuert die
+Energiezufuhr selbst (Rückkopplung), z. B. Pendeluhr, Schaukel.</p>
+<h3 id="erzwungene-schwingung-und-resonanz">Erzwungene Schwingung und
+Resonanz</h3>
+<p>Ein Erreger regt periodisch an: Das System schwingt mit der
+<strong>Erregerfrequenz</strong>, nicht mit der Eigenfrequenz.</p>
+<p><span class="math display">x(t) = r(\omega) \cdot \sin(\omega t +
+\varphi(\omega))</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Erregerfrequenz</th>
+<th>Amplitude</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ω ≪ ω₀</td>
+<td>≈ Erregeramplitude</td>
+<td>im Takt (φ ≈ 0)</td>
+</tr>
+<tr class="even">
+<td>ω = ω₀ (Resonanz)</td>
+<td>maximal</td>
+<td>hinkt um π/2 nach</td>
+</tr>
+<tr class="odd">
+<td>ω ≫ ω₀</td>
+<td>sinkt</td>
+<td>Phasendifferenz → π</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Je kleiner die Dämpfung, desto höher das Resonanzmaximum. Ohne
+Dämpfung: <strong>Resonanzkatastrophe</strong>.</li>
+</ul>
+<h3 id="überlagerung-superposition-von-schwingungen">Überlagerung
+(Superposition) von Schwingungen</h3>
+<p>Auslenkungen werden addiert. Gleiche Frequenz → wieder harmonische
+Schwingung derselben Frequenz.</p>
+<p><span class="math display">0 \le r_{1+2} \le r_1 + r_2</span></p>
+<ul>
+<li>Δφ = 0 (gleichphasig): r = r₁ + r₂, maximale Verstärkung.</li>
+<li>Δφ = π (gegenphasig): r = |r₁ − r₂|, bei gleichen Amplituden
+Auslöschung.</li>
+<li>Verschiedene Frequenzen → anharmonische, aber periodische
+Schwingung.</li>
+</ul>
+<p><strong>Schwebung:</strong> zwei Frequenzen liegen knapp beieinander,
+die Amplitude schwillt an und ab.</p>
+<p><span class="math display">\bar{f} = \frac{f_1 + f_2}{2} \qquad
+\Delta f = |f_1 - f_2|</span></p>
+<ul>
+<li>f̄ … Mittelfrequenz, Δf … Schwebungsfrequenz. Je näher f₁ und f₂,
+desto kleiner Δf.</li>
+<li>Modulation: eine Trägerschwingung wird von einer
+informationstragenden Schwingung überlagert.</li>
+</ul>
+<h2 id="wellen-grundlagen">3. Wellen – Grundlagen</h2>
+<p>Eine Welle entsteht, wenn gekoppelte Oszillatoren ihre Schwingung
+weitergeben. Transportiert wird <strong>Energie, aber keine
+Masse</strong>.</p>
+<ul>
+<li><strong>Mechanische Welle:</strong> braucht ein Medium (Schall,
+Seilwelle, Wasserwelle).</li>
+<li><strong>Elektromagnetische Welle:</strong> braucht kein Medium
+(Licht, Radio), ist eine Transversalwelle.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Wellenart</th>
+<th>Schwingungsrichtung zur Ausbreitung</th>
+<th>Beispiele</th>
+<th>Wo möglich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transversalwelle (Querwelle)</td>
+<td>senkrecht</td>
+<td>Seilwelle, Wasseroberfläche, Licht</td>
+<td>nur Festkörper (Formelastizität) + Flüssigkeitsoberfläche</td>
+</tr>
+<tr class="even">
+<td>Longitudinalwelle (Längswelle)</td>
+<td>parallel, Verdichtung/Verdünnung</td>
+<td>Schall, seismische P-Wellen</td>
+<td>fest, flüssig, gasförmig (Volumselastizität)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grundgrößen">Grundgrößen</h3>
+<ul>
+<li><strong>Wellenlänge λ:</strong> Abstand zweier benachbarter Teilchen
+im gleichen Schwingungszustand (z. B. Wellenberg zu Wellenberg).</li>
+<li><strong>Ausbreitungsgeschwindigkeit c:</strong> Geschwindigkeit, mit
+der sich ein Wellenberg verschiebt. Nicht verwechseln mit der
+<strong>Schnelle</strong> (Geschwindigkeit des einzelnen
+Teilchens).</li>
+<li>In einer harmonischen Welle schwingen alle Oszillatoren mit
+<strong>gleicher Amplitude, gleicher Frequenz und gleicher
+Schwingungsdauer</strong>, nur phasenverschoben.</li>
+</ul>
+<p><span class="math display">c = \lambda \cdot f \qquad \lambda =
+\frac{c}{f} = c \cdot T</span></p>
+<ul>
+<li><strong>Frequenz</strong> bestimmt nur der Erreger, sie bleibt beim
+Mediumwechsel gleich.</li>
+<li><strong>c und λ</strong> hängen vom Medium (Stärke der Kopplung) ab:
+c_Luft &lt; c_Wasser &lt; c_Eisen.</li>
+<li>f verdoppelt → λ halbiert. c verdoppelt → λ verdoppelt.</li>
+</ul>
+<h3 id="wellengleichung">Wellengleichung</h3>
+<p><span class="math display">y(x,t) = r \cdot \sin\left(\omega\left(t -
+\frac{x}{c}\right)\right)</span></p>
+<ul>
+<li>x fest → Schwingung eines Teilchens (zeitliche Periode T).</li>
+<li>t fest → Momentaufnahme, Sinuslinie über x (räumliche Periode
+λ).</li>
+</ul>
+<h2 id="ausbreitung-energie-interferenz">4. Ausbreitung, Energie,
+Interferenz</h2>
+<h3 id="wellenfronten-und-wellenstrahlen">Wellenfronten und
+Wellenstrahlen</h3>
+<ul>
+<li><strong>Wellenfront:</strong> Verbindung aller Punkte in derselben
+Schwingungsphase. Abstand benachbarter Wellenfronten = λ.</li>
+<li><strong>Wellenstrahl:</strong> zeigt die Ausbreitungsrichtung, steht
+senkrecht auf den Wellenfronten.</li>
+<li>Dimensionen: 1D Seil, 2D Wasseroberfläche, 3D Schall in Luft.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Erreger</th>
+<th>Welle</th>
+<th>Wellenfronten</th>
+<th>Wellenstrahlen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>punktförmig</td>
+<td>Kreiswelle / Kugelwelle</td>
+<td>Kreise / Kugelschalen</td>
+<td>radial</td>
+</tr>
+<tr class="even">
+<td>gerade</td>
+<td>gerade / ebene Welle</td>
+<td>Geraden / Ebenen</td>
+<td>parallel</td>
+</tr>
+</tbody>
+</table>
+<p>Weit entfernte Kugelwellen sind näherungsweise ebene Wellen
+(Sonnenlicht auf der Erde).</p>
+<h3 id="energietransport">Energietransport</h3>
+<p>Ebene Welle ohne Verluste: Intensität konstant. Kugelwelle: Energie
+verteilt sich auf die Kugeloberfläche 4πr².</p>
+<p><span class="math display">I = \frac{P}{4\pi r^2}</span></p>
+<p>Doppelte Entfernung → Intensität auf <strong>ein
+Viertel</strong>.</p>
+<h3 id="superposition-und-interferenz">Superposition und
+Interferenz</h3>
+<p>Treffen Wellen aufeinander, addieren sich die momentanen Auslenkungen
+(y_ges = y₁ + y₂). Danach laufen sie unverändert weiter. Diese
+Überlagerung heißt <strong>Interferenz</strong>.</p>
+<p><strong>Gangunterschied Δx:</strong> Unterschied der Laufwege zweier
+Wellen.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interferenz</th>
+<th>Bedingung</th>
+<th>Was passiert</th>
+<th>Amplitude</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>konstruktiv</td>
+<td>Δx = k·λ</td>
+<td>Berg trifft Berg</td>
+<td>r₁ + r₂ (Maximum)</td>
+</tr>
+<tr class="even">
+<td>destruktiv</td>
+<td>Δx = (2k+1)·λ/2</td>
+<td>Berg trifft Tal</td>
+<td>|r₁ − r₂|, bei gleicher Amplitude 0</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\text{konstruktiv: } \Delta x = k\lambda
+\qquad \text{destruktiv: } \Delta x = (2k+1)\frac{\lambda}{2} \qquad k =
+0,1,2,\dots</span></p>
+<ul>
+<li>Bei Auslöschung ist die Energie nicht weg: Sie wird an Stellen
+konstruktiver Interferenz umverteilt.</li>
+</ul>
+<h3 id="kohärenz">Kohärenz</h3>
+<p>Wellen gleicher Frequenz mit zeitlich <strong>konstanter
+Phasendifferenz</strong> heißen kohärent. Nur sie erzeugen ein stabiles
+Interferenzmuster. Anwendungen: Noise Cancelling, Interferometrie,
+Hologramme.</p>
+<h2 id="huygens-beugung-reflexion-brechung">5. Huygens, Beugung,
+Reflexion, Brechung</h2>
+<p><strong>Huygens’sches Prinzip:</strong> Jeder Punkt einer Wellenfront
+ist Ausgangspunkt einer neuen <strong>Elementarwelle</strong>. Die neue
+Wellenfront ist die <strong>Einhüllende</strong> dieser Elementarwellen.
+Damit lassen sich Beugung, Reflexion und Brechung erklären.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phänomen</th>
+<th>Beschreibung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beugung</td>
+<td>seitliche Ausbreitung in den Schattenraum an
+Öffnungen/Hindernissen</td>
+<td>Schall hinter einer Tür</td>
+</tr>
+<tr class="even">
+<td>Reflexion</td>
+<td>Zurückwerfen an einer Grenzfläche</td>
+<td>Spiegel, Echo</td>
+</tr>
+<tr class="odd">
+<td>Brechung</td>
+<td>Richtungsänderung durch geänderte Wellengeschwindigkeit</td>
+<td>Strohhalm im Wasser wirkt geknickt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="beugung">Beugung</h3>
+<p>Hinter einem schmalen Spalt entstehen Kreiswellen, weil der Spalt wie
+eine punktförmige Quelle wirkt.</p>
+<ul>
+<li>Spaltbreite b ≫ λ: geringe Beugung</li>
+<li>b ≈ λ: deutliche Beugung</li>
+<li>b &lt; λ: starke Beugung</li>
+</ul>
+<h3 id="reflexion">Reflexion</h3>
+<p><span class="math display">\alpha = \beta</span></p>
+<ul>
+<li>Einfallswinkel = Reflexionswinkel, beide <strong>zum Lot</strong>
+gemessen. Einfallender Strahl, reflektierter Strahl und Lot liegen in
+einer Ebene.</li>
+<li>Seilwelle: <strong>festes Ende</strong> → Phasensprung Δφ = π (Berg
+kommt als Tal zurück). <strong>Freies Ende</strong> → kein
+Phasensprung.</li>
+<li>Schall: festes Ende = schallhart, freies Ende = schallweich.</li>
+<li><strong>Echo:</strong> direkter und reflektierter Schall getrennt
+hörbar. <strong>Nachhall:</strong> nicht getrennt hörbar.</li>
+<li>Fermat’sches Prinzip: Ein Strahl nimmt den Weg mit der kürzesten
+Zeit.</li>
+</ul>
+<h3 id="brechung">Brechung</h3>
+<p>Beim schrägen Übergang in ein Medium mit anderer Geschwindigkeit:
+<strong>f bleibt gleich</strong>, c und λ ändern sich.</p>
+<p><span class="math display">\frac{\sin\alpha}{\sin\beta} =
+\frac{c_1}{c_2} = \frac{\lambda_1}{\lambda_2}</span></p>
+<ul>
+<li>α … Einfallswinkel, β … Brechungswinkel (beide zum Lot), c₁, c₂ …
+Geschwindigkeit in Medium 1 und 2.</li>
+<li>Welle wird <strong>langsamer</strong> → zum Lot hin gebrochen (Luft
+→ Glas). <strong>Schneller</strong> → vom Lot weg.</li>
+<li>Senkrechter Einfall (α = 0) oder c₁ = c₂ → keine
+Richtungsänderung.</li>
+</ul>
+<h2 id="stehende-wellen-und-schwingende-saite">6. Stehende Wellen und
+schwingende Saite</h2>
+<p>Stehende Wellen entstehen, wenn zwei Wellen <strong>gleicher Frequenz
+und gleicher Amplitude gegeneinander laufen</strong>, meist durch
+Reflexion. Sonderfall der Interferenz.</p>
+<ul>
+<li><strong>Knoten:</strong> Punkte, die ständig in Ruhe sind.
+<strong>Bäuche:</strong> Punkte mit maximaler Amplitude.</li>
+<li>Abstand Knoten–Knoten oder Bauch–Bauch = <strong>λ/2</strong>.
+Abstand Knoten–Bauch = λ/4.</li>
+<li>Stehende Longitudinalwelle: Bewegungsknoten = Druckbäuche,
+Bewegungsbäuche = Druckknoten (Kundt’sche Röhre).</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>fortschreitende Welle</th>
+<th>stehende Welle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amplitude</td>
+<td>überall gleich</td>
+<td>unterschiedlich (0 im Knoten, max im Bauch)</td>
+</tr>
+<tr class="even">
+<td>Phase</td>
+<td>benachbarte Oszillatoren phasenverschoben</td>
+<td>zwischen zwei Knoten alle in Phase</td>
+</tr>
+<tr class="odd">
+<td>Energie</td>
+<td>wird transportiert</td>
+<td>bleibt am Ort</td>
+</tr>
+</tbody>
+</table>
+<p>Vorkommen: Musikinstrumente, Elektronen im Atom, Laser-Resonator,
+Mikrowelle (f = 2450 MHz, λ = 12,25 cm → Hot- und Coldspots).</p>
+<h3 id="schwingende-saite-beidseitig-eingespannt">Schwingende Saite
+(beidseitig eingespannt)</h3>
+<p>An beiden Enden sind Knoten, also passt ein ganzzahliges Vielfaches
+von λ/2 auf die Saitenlänge l.</p>
+<p><span class="math display">l = n \cdot \frac{\lambda_n}{2}
+\quad\Rightarrow\quad \lambda_n = \frac{2l}{n} \qquad f_n = n \cdot
+\frac{c}{2l} \qquad n = 1,2,3,\dots</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Schwingung</th>
+<th>n</th>
+<th>Wellenlänge</th>
+<th>Frequenz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grundschwingung (Grundton)</td>
+<td>1</td>
+<td>λ₀ = 2l</td>
+<td>f₀ = c/(2l)</td>
+</tr>
+<tr class="even">
+<td>1. Oberschwingung (1. Oberton)</td>
+<td>2</td>
+<td>λ₁ = l</td>
+<td>f₁ = c/l = 2f₀</td>
+</tr>
+<tr class="odd">
+<td>2. Oberschwingung (2. Oberton)</td>
+<td>3</td>
+<td>λ₂ = 2l/3</td>
+<td>f₂ = 3f₀</td>
+</tr>
+</tbody>
+</table>
+<p>höhere Frequenz → kürzere Wellenlänge, weil c gleich bleibt.</p>
+<h2 id="doppler-effekt">7. Doppler-Effekt</h2>
+<p>Bewegen sich Sender und Empfänger relativ zueinander, misst der
+Empfänger eine andere Frequenz. <strong>Annähern → höher, Entfernen →
+tiefer.</strong> Gilt für alle Wellen (Schall, Licht, Radar).</p>
+<p>f₀ … Senderfrequenz, f … gemessene Frequenz, v … Geschwindigkeit, c …
+Wellengeschwindigkeit (Schall: 340 m/s).</p>
+<h3 id="bewegter-sender-empfänger-ruht">Bewegter Sender (Empfänger
+ruht)</h3>
+<p><span class="math display">f = \frac{f_0}{1 \mp
+\frac{v}{c}}</span></p>
+<ul>
+<li><strong>−</strong> nähert sich, <strong>+</strong> entfernt
+sich.</li>
+<li>Wellenfronten werden vor dem Sender zusammengeschoben: λ = λ₀ −
+v·T₀, c bleibt gleich.</li>
+</ul>
+<h3 id="bewegter-empfänger-sender-ruht">Bewegter Empfänger (Sender
+ruht)</h3>
+<p><span class="math display">f = f_0 \cdot \left(1 \pm
+\frac{v}{c}\right)</span></p>
+<ul>
+<li><strong>+</strong> nähert sich, <strong>−</strong> entfernt
+sich.</li>
+<li>λ bleibt gleich, Wellen kommen für ihn mit c₀ + v an.</li>
+</ul>
+<h3 id="merkhilfe">Merkhilfe</h3>
+<ul>
+<li>Sender bewegt → <strong>Bruch</strong> (v im Nenner). Empfänger
+bewegt → <strong>Klammer</strong> (Multiplikation).</li>
+<li>Gleiche Geschwindigkeit ergibt verschiedene Ergebnisse: v = c/2 →
+Sender: 2f₀ bzw. 2/3·f₀, Empfänger: 3/2·f₀ bzw. 1/2·f₀.</li>
+<li>km/h → m/s: durch 3,6 teilen.</li>
+<li>Gesucht v bei bewegtem Sender (nähert sich):</li>
+</ul>
+<p><span class="math display">v = c \cdot \frac{f - f_0}{f}</span></p>
+<p><strong>Überschall:</strong> v &gt; c → Wellenfronten bilden einen
+Mach’schen Kegel (Überschallknall, Peitschenknall, Bugwelle).</p>
+<h2 id="akustik">8. Akustik</h2>
+<p>Schall ist eine Longitudinal- bzw. Druckwelle in Materie. Im Vakuum
+gibt es keinen Schall.</p>
+<h3 id="schallspektrum">Schallspektrum</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Bereich</th>
+<th>Frequenz</th>
+<th>Beispiele</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Infraschall</td>
+<td>&lt; 20 Hz</td>
+<td>Erdbeben, Windkraftanlagen</td>
+</tr>
+<tr class="even">
+<td>Hörschall</td>
+<td>20 Hz – 20 kHz</td>
+<td>Sprache, Musik</td>
+</tr>
+<tr class="odd">
+<td>Ultraschall</td>
+<td>20 kHz – 1 GHz</td>
+<td>Sonar, Medizin, Fledermaus</td>
+</tr>
+<tr class="even">
+<td>Hyperschall</td>
+<td>1 GHz – 1 THz</td>
+<td>Gitterschwingungen in Kristallen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schallereignisse">Schallereignisse</h3>
+<ul>
+<li><strong>Ton:</strong> eine einzige harmonische Schwingung. Frequenz
+→ Tonhöhe, Amplitude → Lautstärke.</li>
+<li><strong>Klang:</strong> Grundton + Obertöne (ganzzahlige Vielfache).
+Grundton = Tonhöhe, Obertöne = Klangfarbe.</li>
+<li><strong>Geräusch:</strong> sehr viele Töne mit eng benachbarten
+Frequenzen. <strong>Knall:</strong> kurzes Schallereignis.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Medium</th>
+<th>Schallgeschwindigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Luft</td>
+<td>340 m/s</td>
+</tr>
+<tr class="even">
+<td>Wasser</td>
+<td>1480 m/s</td>
+</tr>
+<tr class="odd">
+<td>Kupfer</td>
+<td>4700 m/s</td>
+</tr>
+<tr class="even">
+<td>Stahl</td>
+<td>5920 m/s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schallfeldgrößen">Schallfeldgrößen</h3>
+<p><span class="math display">p = \frac{F}{A}\ [\text{Pa}] \qquad I =
+\frac{E}{t \cdot A} = \frac{P}{A}\ [\text{W/m}^2] \qquad Z =
+\frac{p^2}{I}</span></p>
+<ul>
+<li>p … Schalldruck, I … Schallintensität, Z … Schallkennimpedanz (Luft
+416,6 kg/(s·m²)).</li>
+<li>Kugelwelle: I = P/(4πr²), sinkt mit dem Quadrat der Entfernung.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>bei 1000 Hz</th>
+<th>Schalldruck</th>
+<th>Intensität</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hörschwelle</td>
+<td>p₀ = 2·10⁻⁵ Pa</td>
+<td>I₀ = 10⁻¹² W/m²</td>
+</tr>
+<tr class="even">
+<td>Schmerzschwelle</td>
+<td>20 Pa</td>
+<td>1 W/m²</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schallpegel-in-dezibel">Schallpegel in Dezibel</h3>
+<p><span class="math display">L = 10 \cdot \lg\left(\frac{I}{I_0}\right)
+= 20 \cdot \lg\left(\frac{p}{p_0}\right) \quad [\text{dB}]</span></p>
+<p><span class="math display">I = I_0 \cdot 10^{L/10} \qquad p = p_0
+\cdot 10^{L/20}</span></p>
+<ul>
+<li>Doppelte Intensität → <strong>+3 dB</strong>. 10-fache Intensität →
++10 dB.</li>
+<li>n gleiche Quellen: L_ges = L₁ + 10·lg(n). Beispiel 5 Sägen à 92 dB →
+92 + 10·lg 5 = 98,99 dB.</li>
+<li><strong>phon</strong> = subjektive Lautstärke. Bei 1000 Hz gilt dB =
+phon.</li>
+</ul>
+<h2 id="typische-aufgaben-mit-lösung">9. Typische Aufgaben mit
+Lösung</h2>
+<p>Taschenrechner im Bogenmaß, Einheiten in SI (km/h ÷ 3,6, cm → m, MHz
+→ 10⁶ Hz).</p>
+<h3 id="schwingungen-1">Schwingungen</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aufgabe</th>
+<th>Ansatz</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 Schwingungen in 13 s: T, f, ω?</td>
+<td>T = 13/10, f = 1/T, ω = 2πf</td>
+<td>1,3 s; 0,77 Hz; 4,8 s⁻¹</td>
+</tr>
+<tr class="even">
+<td>Amplitude, wenn x = 8 cm nach 0,5 s, f = 0,16 Hz</td>
+<td>r = x / sin(2π·0,16·0,5)</td>
+<td>16,6 cm</td>
+</tr>
+<tr class="odd">
+<td>T = 0,6 s, r = 40 mm: x nach 0,02 s?</td>
+<td>x = 40·sin(2π/0,6·0,02)</td>
+<td>8,3 mm</td>
+</tr>
+<tr class="even">
+<td>f = 1 Hz, r = 8 cm: wann x = 5 cm?</td>
+<td>t = arcsin(5/8) / (2π)</td>
+<td>0,107 s</td>
+</tr>
+<tr class="odd">
+<td>Rüttelstampfer f = 0,6 Hz, m = 60 kg: k?</td>
+<td>k = 4π²·f²·m</td>
+<td>853 N/m</td>
+</tr>
+<tr class="even">
+<td>2 N dehnt 1 cm, m = 500 g: ω, f, T?</td>
+<td>k = 2/0,01 = 200 N/m, ω = √(k/m)</td>
+<td>20 s⁻¹; 3,18 Hz; 0,31 s</td>
+</tr>
+<tr class="odd">
+<td>v_max bei k = 200 N/m, m = 0,5 kg, r = 2,5 cm</td>
+<td>v_max = √(k/m)·r</td>
+<td>0,5 m/s</td>
+</tr>
+<tr class="even">
+<td>Sekundenpendel (T = 2 s): l?</td>
+<td>l = T²·g/(4π²)</td>
+<td>0,99 m</td>
+</tr>
+<tr class="odd">
+<td>Kran: l = 10 m, m = 2104 kg, r = 0,5 m: T, E?</td>
+<td>T = 2π√(l/g), E = ½·(mg/l)·r²</td>
+<td>6,34 s; 258 J</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wellen">Wellen</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aufgabe</th>
+<th>Ansatz</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>f bzw. c verdoppelt: λ?</td>
+<td>λ = c/f</td>
+<td>f doppelt → λ halb; c doppelt → λ doppelt</td>
+</tr>
+<tr class="even">
+<td>Ozeanwelle λ = 300 m, T = 15 s: c?</td>
+<td>c = λ/T</td>
+<td>20 m/s</td>
+</tr>
+<tr class="odd">
+<td>Wellenwanne c = 20 cm/s, λ = 2 cm: f?</td>
+<td>f = c/λ</td>
+<td>10 Hz</td>
+</tr>
+<tr class="even">
+<td>Ö3 f = 88,5 MHz: λ?</td>
+<td>λ = 3·10⁸ / 88,5·10⁶</td>
+<td>3,39 m</td>
+</tr>
+<tr class="odd">
+<td>λ = 5 cm, f = 4 Hz: c?</td>
+<td>c = λ·f</td>
+<td>20 cm/s</td>
+</tr>
+<tr class="even">
+<td>Amplituden 2 cm + 3 cm gleichphasig</td>
+<td>r = r₁ + r₂</td>
+<td>5 cm</td>
+</tr>
+<tr class="odd">
+<td>λ = 12 cm, Gangunterschied 6 cm</td>
+<td>6 cm = λ/2</td>
+<td>destruktiv</td>
+</tr>
+<tr class="even">
+<td>Saite l = 1 m, c = 900 m/s: Grundton, 1. Oberton</td>
+<td>f₀ = c/(2l), f₁ = c/l</td>
+<td>450 Hz; 900 Hz</td>
+</tr>
+</tbody>
+</table>
+<h3 id="doppler">Doppler</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aufgabe</th>
+<th>Ansatz</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Auto (Sender, 2000 Hz) nähert sich mit 50 km/h</td>
+<td>f = f₀/(1 − v/c)</td>
+<td>2085 Hz</td>
+</tr>
+<tr class="even">
+<td>Sensor fährt mit 30 m/s auf 440 kHz zu</td>
+<td>f = f₀·(1 + v/c)</td>
+<td>479 kHz</td>
+</tr>
+<tr class="odd">
+<td>Zug 320 Hz, gemessen 350 Hz: v?</td>
+<td>v = c·(f − f₀)/f</td>
+<td>29,1 m/s = 105 km/h</td>
+</tr>
+<tr class="even">
+<td>Fahrer (Empfänger) fährt mit 50 km/h an 2000 Hz vorbei</td>
+<td>f = f₀·(1 ± v/c)</td>
+<td>2082 Hz / 1918 Hz</td>
+</tr>
+</tbody>
+</table>
+<h3 id="akustik-1">Akustik</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aufgabe</th>
+<th>Ansatz</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pegel an der Hörschwelle</td>
+<td>10·lg(I₀/I₀)</td>
+<td>0 dB</td>
+</tr>
+<tr class="even">
+<td>Intensität verdoppelt</td>
+<td>10·lg 2</td>
+<td>+3 dB</td>
+</tr>
+<tr class="odd">
+<td>80 W Lautsprecher, r = 20 m: I?</td>
+<td>I = P/(4πr²)</td>
+<td>0,0159 W/m²</td>
+</tr>
+<tr class="even">
+<td>1 Säge 92 dB, insgesamt 5 Sägen</td>
+<td>92 + 10·lg 5</td>
+<td>98,99 dB</td>
+</tr>
+<tr class="odd">
+<td>p = 0,42 Pa: L?</td>
+<td>20·lg(p/p₀)</td>
+<td>86,4 dB</td>
+</tr>
+<tr class="even">
+<td>L = 72 dB: I und p?</td>
+<td>I = I₀·10^7,2, p = p₀·10^3,6</td>
+<td>1,585·10⁻⁵ W/m²; 0,0796 Pa</td>
+</tr>
+<tr class="odd">
+<td>4 Fräsen 97 dB: eine Maschine?</td>
+<td>97 − 10·lg 4</td>
+<td>90,98 dB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kurze-verständnisfragen">Kurze Verständnisfragen</h3>
+<ul>
+<li><strong>Warum Auslöschung trotz Energietransport?</strong> Die
+Energie wird nur umverteilt: Wo destruktive Interferenz ist, ist
+anderswo konstruktive.</li>
+<li><strong>Warum wird Licht von Luft in Glas zum Lot hin
+gebrochen?</strong> Es wird im Glas langsamer (c₂ &lt; c₁).</li>
+<li><strong>Welche Größe bleibt bei Brechung konstant?</strong> Die
+Frequenz. c und λ ändern sich.</li>
+<li><strong>Fadenpendel in der Schwerelosigkeit?</strong> Schwingt nicht
+(keine Rückstellkraft). Federpendel schwingt wie auf der Erde.</li>
+<li><strong>Wo schwingt ein Fadenpendel am schnellsten?</strong> Wo g am
+größten ist: Jupiter.</li>
+</ul>
+</body>
+</html>
