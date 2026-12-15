@@ -1,5 +1,7 @@
 name: APK bauen
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,3 +14,8 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: Slovencina-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+      # APK zusätzlich in den Branch legen, damit sie direkt im Repo liegt
+      - run: |
+          mkdir -p apk && cp app/build/outputs/apk/debug/app-debug.apk apk/Slovencina.apk
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk/Slovencina.apk && git commit -m "APK gebaut [skip ci]" && git push
