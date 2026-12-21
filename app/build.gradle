@@ -14,5 +14,7 @@ android {
         sk { dimension 'lang'; applicationId 'at.peda.slovencina'; manifestPlaceholders = [appLabel: 'Slovenčina'] }
         cs { dimension 'lang'; applicationId 'at.peda.cestina'; manifestPlaceholders = [appLabel: 'Čeština'] }
     }
-    buildTypes { release { minifyEnabled false } }
+    // Fester Schlüssel, damit Updates über die installierte App drüber gehen
+    signingConfigs { debug { storeFile file('debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
+    buildTypes { debug { signingConfig signingConfigs.debug }; release { minifyEnabled false } }
 }
