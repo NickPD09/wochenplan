@@ -1,4 +1,4 @@
-# Slovenčina – Android-App
+# Slovenčina & Čeština – Android-Apps
 
 Deine Lern-App als echte Android-App (WebView, offline, mit slowakischer Sprachausgabe).
 

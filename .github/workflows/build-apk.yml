@@ -13,9 +13,9 @@ jobs:
         with: { gradle-version: '8.7' }
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: Slovencina-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: Slovencina-apk, path: app/build/outputs/apk/*/debug/*.apk }
       # APK zusätzlich in den Branch legen, damit sie direkt im Repo liegt
       - run: |
-          mkdir -p apk && cp app/build/outputs/apk/debug/app-debug.apk apk/Slovencina.apk
+          mkdir -p apk && cp app/build/outputs/apk/sk/debug/app-sk-debug.apk apk/Slovencina.apk && cp app/build/outputs/apk/cs/debug/app-cs-debug.apk apk/Cestina.apk
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apk/Slovencina.apk && git commit -m "APK gebaut [skip ci]" && git push
+          git add apk/Slovencina.apk apk/Cestina.apk && git commit -m "APK gebaut [skip ci]" && git push

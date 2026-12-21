@@ -3,12 +3,16 @@ android {
     namespace 'at.peda.slovencina'
     compileSdk 34
     defaultConfig {
-        applicationId 'at.peda.slovencina'
         minSdk 24
         targetSdk 34
         versionCode 1
         versionName '1.0'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    flavorDimensions 'lang'
+    productFlavors {
+        sk { dimension 'lang'; applicationId 'at.peda.slovencina'; manifestPlaceholders = [appLabel: 'Slovenčina'] }
+        cs { dimension 'lang'; applicationId 'at.peda.cestina'; manifestPlaceholders = [appLabel: 'Čeština'] }
+    }
     buildTypes { release { minifyEnabled false } }
 }

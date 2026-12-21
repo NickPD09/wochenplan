@@ -103,6 +103,106 @@ nav{backdrop-filter:blur(10px)}nav button{font-size:12px;line-height:1.25;paddin
   <button data-t="tips"><i>!</i>Tipy</button>
 </nav>
 <script>
+const LG={code:'sk',bcp:'sk-SK',name:'Slowakisch',key:'sk-app2'};
+// Sprech-Pfad: häufigste Wörter & Situationen zuerst. Jede Zeile: [Deutsch, Slowakisch, Tschechisch]. {L} = Name der Sprache.
+const CORE=[
+{t:'Hallo & Danke',n:{sk:'Die 12 Wörter, die du jeden Tag brauchst. Ahoj = Hallo UND Tschüss (locker). Zu Fremden: Dobrý deň.',cs:'Die 12 Wörter, die du jeden Tag brauchst. Ahoj = Hallo UND Tschüss (locker). Zu Fremden: Dobrý den. Děkuju ist gesprochen, děkuji geschrieben.'},
+w:[['Guten Tag','Dobrý deň','Dobrý den'],['Hallo / Tschüss','Ahoj','Ahoj'],['danke','ďakujem','děkuju'],['bitte','prosím','prosím'],['ja','áno','ano'],['nein','nie','ne'],['Entschuldigung','prepáčte','promiňte'],['Auf Wiedersehen','dovidenia','na shledanou'],['Guten Morgen','dobré ráno','dobré ráno'],['Gute Nacht','dobrú noc','dobrou noc'],['Wie geht’s? (du)','Ako sa máš?','Jak se máš?'],['gut','dobre','dobře']],
+s:[['Guten Tag, danke!','Dobrý deň, ďakujem!','Dobrý den, děkuju!'],['Ja, bitte.','Áno, prosím.','Ano, prosím.'],['Nein, danke.','Nie, ďakujem.','Ne, děkuju.'],['Hallo, wie geht’s?','Ahoj, ako sa máš?','Ahoj, jak se máš?'],['Danke, gut.','Ďakujem, dobre.','Děkuju, dobře.'],['Auf Wiedersehen und danke!','Dovidenia a ďakujem!','Na shledanou a děkuju!']]},
+{t:'Ich bin …',n:{sk:'som = ich bin, si = du bist, je = er/sie ist. Das „ich“ (ja) lässt man meistens weg: Som Peda.',cs:'jsem = ich bin, jsi = du bist, je = er/sie ist. Das „ich“ (já) lässt man meistens weg: Jsem Peda.'},
+w:[['ich','ja','já'],['du','ty','ty'],['er','on','on'],['sie (eine Frau)','ona','ona'],['ich bin','som','jsem'],['du bist','si','jsi'],['er/sie ist','je','je'],['Ich heiße …','Volám sa …','Jmenuju se …'],['Wie heißt du?','Ako sa voláš?','Jak se jmenuješ?'],['aus','z','z'],['Österreich','Rakúsko','Rakousko'],['Woher bist du?','Odkiaľ si?','Odkud jsi?']],
+s:[['Ich heiße Peda.','Volám sa Peda.','Jmenuju se Peda.'],['Ich bin aus Österreich.','Som z Rakúska.','Jsem z Rakouska.'],['Woher bist du?','Odkiaľ si?','Odkud jsi?'],['Er ist Student.','On je študent.','On je student.'],['Hallo, wie heißt du?','Ahoj, ako sa voláš?','Ahoj, jak se jmenuješ?'],['Ich bin Peda, und du?','Ja som Peda, a ty?','Já jsem Peda, a ty?']]},
+{t:'Die 10 wichtigsten Verben',n:{sk:'Diese Ich-Formen decken die halbe Alltagssprache ab. Verneinung: einfach ne- davor: viem → neviem.',cs:'Diese Ich-Formen decken die halbe Alltagssprache ab. Verneinung: einfach ne- davor: vím → nevím. Chci/můžu sind gesprochen, schriftlich auch chci/mohu.'},
+w:[['ich habe','mám','mám'],['ich will','chcem','chci'],['ich kann','môžem','můžu'],['ich gehe','idem','jdu'],['ich mache','robím','dělám'],['ich weiß','viem','vím'],['ich verstehe','rozumiem','rozumím'],['ich spreche','hovorím','mluvím'],['ich brauche','potrebujem','potřebuju'],['ich muss','musím','musím'],['ein bisschen','trochu','trochu'],['Zeit','čas','čas']],
+s:[['Ich habe Zeit.','Mám čas.','Mám čas.'],['Ich verstehe ein bisschen.','Rozumiem trochu.','Rozumím trochu.'],['Ich weiß nicht.','Neviem.','Nevím.'],['Ich muss gehen.','Musím ísť.','Musím jít.'],['Ich kann nicht.','Nemôžem.','Nemůžu.'],['Ich brauche Hilfe.','Potrebujem pomoc.','Potřebuju pomoc.']]},
+{t:'Fragen stellen',n:{sk:'Mit diesen Fragewörtern kommst du überall weiter. Fragewort an den Anfang, fertig: Kde je …?',cs:'Mit diesen Fragewörtern kommst du überall weiter. Fragewort an den Anfang, fertig: Kde je …?'},
+w:[['was','čo','co'],['wer','kto','kdo'],['wo','kde','kde'],['wann','kedy','kdy'],['warum','prečo','proč'],['wie','ako','jak'],['wie viel','koľko','kolik'],['wohin','kam','kam'],['welcher','ktorý','který'],['Was ist das?','Čo je to?','Co je to?']],
+s:[['Wo ist das Hotel?','Kde je hotel?','Kde je hotel?'],['Was machst du?','Čo robíš?','Co děláš?'],['Wer ist das?','Kto je to?','Kdo je to?'],['Wohin gehst du?','Kam ideš?','Kam jdeš?'],['Wann gehen wir?','Kedy ideme?','Kdy jdeme?'],['Warum nicht?','Prečo nie?','Proč ne?']]},
+{t:'Zahlen & Preise',n:{sk:'Bis 4 kommt das Nomen im Nominativ (dve eurá), ab 5 im Genitiv Plural (päť eur).',cs:'Bis 4 kommt das Nomen im Nominativ (dvě eura), ab 5 im Genitiv Plural (pět eur).'},
+w:[['eins','jeden','jeden'],['zwei','dva','dva'],['drei','tri','tři'],['vier','štyri','čtyři'],['fünf','päť','pět'],['sechs','šesť','šest'],['sieben','sedem','sedm'],['acht','osem','osm'],['neun','deväť','devět'],['zehn','desať','deset'],['zwanzig','dvadsať','dvacet'],['Was kostet das?','Koľko to stojí?','Kolik to stojí?']],
+s:[['Was kostet das?','Koľko to stojí?','Kolik to stojí?'],['Das kostet zehn Euro.','Stojí to desať eur.','Stojí to deset eur.'],['Eins, zwei, drei!','Jeden, dva, tri!','Jeden, dva, tři!'],['Ich bin zwanzig.','Mám dvadsať rokov.','Je mi dvacet let.'],['Fünf oder sechs?','Päť alebo šesť?','Pět nebo šest?'],['Wie viel?','Koľko?','Kolik?']]},
+{t:'Im Café',n:{sk:'Bestellen ist leicht: Prosím si + das Ding im Akkusativ (káva → kávu). Oder einfach: Jednu kávu, prosím.',cs:'Bestellen: Dal bych si … (als Frau: Dala bych si …) + Akkusativ (káva → kávu). Oder einfach: Jednu kávu, prosím.'},
+w:[['Kaffee','káva','káva'],['Wasser','voda','voda'],['Bier','pivo','pivo'],['Tee','čaj','čaj'],['Ich hätte gern …','Prosím si …','Dal bych si …'],['die Rechnung','účet','účet'],['mit Milch','s mliekom','s mlékem'],['ohne Zucker','bez cukru','bez cukru'],['noch','ešte','ještě'],['Prost!','Na zdravie!','Na zdraví!'],['Es schmeckt mir.','Chutí mi to.','Chutná mi to.'],['Ich zahle.','Zaplatím.','Zaplatím.']],
+s:[['Einen Kaffee, bitte.','Jednu kávu, prosím.','Jednu kávu, prosím.'],['Ich hätte gern ein Bier.','Prosím si jedno pivo.','Dal bych si jedno pivo.'],['Die Rechnung, bitte.','Účet, prosím.','Účet, prosím.'],['Tee mit Milch, bitte.','Čaj s mliekom, prosím.','Čaj s mlékem, prosím.'],['Noch ein Bier, bitte.','Ešte jedno pivo, prosím.','Ještě jedno pivo, prosím.'],['Ich zahle, bitte.','Zaplatím, prosím.','Zaplatím, prosím.']]},
+{t:'Verstehen & Hilfe',n:{sk:'Deine Rettungssätze. Wer sie kann, kommt aus jedem Gespräch heil raus.',cs:'Deine Rettungssätze. Wer sie kann, kommt aus jedem Gespräch heil raus.'},
+w:[['Ich verstehe nicht.','Nerozumiem.','Nerozumím.'],['langsamer','pomalšie','pomaleji'],['noch einmal','ešte raz','ještě jednou'],['Sprechen Sie Deutsch?','Hovoríte po nemecky?','Mluvíte německy?'],['auf Englisch','po anglicky','anglicky'],['Hilfe!','Pomoc!','Pomoc!'],['Wo ist die Toilette?','Kde je toaleta?','Kde je toaleta?'],['Was bedeutet das?','Čo to znamená?','Co to znamená?'],['Wie sagt man …?','Ako sa povie …?','Jak se řekne …?'],['Moment, bitte.','Moment, prosím.','Moment, prosím.']],
+s:[['Langsamer, bitte.','Pomalšie, prosím.','Pomaleji, prosím.'],['Noch einmal, bitte.','Ešte raz, prosím.','Ještě jednou, prosím.'],['Sprechen Sie Englisch?','Hovoríte po anglicky?','Mluvíte anglicky?'],['Was bedeutet das?','Čo to znamená?','Co to znamená?'],['Wie sagt man das auf {L}?','Ako sa to povie po slovensky?','Jak se to řekne česky?'],['Entschuldigung, ich verstehe nicht.','Prepáčte, nerozumiem.','Promiňte, nerozumím.']]},
+{t:'Kleine Wörter, große Wirkung',n:{sk:'Diese Wörter halten Sätze zusammen. aj = auch (vor dem Wort): Aj ja.',cs:'Diese Wörter halten Sätze zusammen. taky = auch (gesprochen), také = geschrieben.'},
+w:[['und','a','a'],['aber','ale','ale'],['oder','alebo','nebo'],['auch','aj','taky'],['schon','už','už'],['noch (nicht)','ešte','ještě'],['nur','len','jen'],['sehr','veľmi','moc'],['jetzt','teraz','teď'],['hier','tu','tady'],['dort','tam','tam'],['das','to','to']],
+s:[['Ich bin auch hier.','Aj ja som tu.','Já jsem taky tady.'],['Jetzt nicht.','Teraz nie.','Teď ne.'],['Das ist sehr gut.','To je veľmi dobré.','To je moc dobré.'],['Ich habe nur Wasser.','Mám len vodu.','Mám jen vodu.'],['Schon? Noch nicht.','Už? Ešte nie.','Už? Ještě ne.'],['Tee oder Kaffee?','Čaj alebo kávu?','Čaj nebo kávu?']]},
+{t:'Verben für alle Personen',n:{sk:'Die Endung zeigt die Person: robím, robíš, robí, robíme, robíte, robia.',cs:'Die Endung zeigt die Person: dělám, děláš, dělá, děláme, děláte, dělají.'},
+g:{sk:`<h4>robiť – machen</h4><table><tr><td>robím</td><td>robíme</td></tr><tr><td>robíš</td><td>robíte</td></tr><tr><td>robí</td><td>robia</td></tr></table><p>-ovať → -ujem: pracovať → pracujem, pracuješ … pracujú.</p>`,cs:`<h4>dělat – machen</h4><table><tr><td>dělám</td><td>děláme</td></tr><tr><td>děláš</td><td>děláte</td></tr><tr><td>dělá</td><td>dělají</td></tr></table><p>-ovat → -uju: pracovat → pracuju, pracuješ … pracujou.</p>`},
+w:[['ich mache','robím','dělám'],['du machst','robíš','děláš'],['er/sie macht','robí','dělá'],['wir machen','robíme','děláme'],['ihr macht / Sie machen','robíte','děláte'],['sie machen','robia','dělají'],['ich arbeite','pracujem','pracuju'],['wohnen','bývať','bydlet'],['ich wohne','bývam','bydlím'],['du wohnst','bývaš','bydlíš'],['ich lerne','učím sa','učím se'],['heute','dnes','dnes']],
+s:[['Was macht ihr?','Čo robíte?','Co děláte?'],['Ich arbeite in Wien.','Pracujem vo Viedni.','Pracuju ve Vídni.'],['Wo wohnst du?','Kde bývaš?','Kde bydlíš?'],['Ich wohne in Österreich.','Bývam v Rakúsku.','Bydlím v Rakousku.'],['Ich lerne {L}.','Učím sa slovenčinu.','Učím se češtinu.'],['Heute arbeiten wir.','Dnes pracujeme.','Dnes pracujeme.']]},
+{t:'Familie & Freunde',n:{sk:'môj (m), moja (w), moje (s). Einen Bruder haben: Mám brata (Akkusativ).',cs:'můj (m), moje (w, s). Einen Bruder haben: Mám bratra (Akkusativ).'},
+w:[['Mutter','mama','máma'],['Vater','otec','táta'],['Bruder','brat','bratr'],['Schwester','sestra','sestra'],['Freund','kamarát','kamarád'],['Freundin (Partnerin)','priateľka','přítelkyně'],['Kind','dieťa','dítě'],['Kinder','deti','děti'],['Familie','rodina','rodina'],['mein','môj','můj'],['meine','moja','moje'],['klein','malý','malý']],
+s:[['Das ist meine Mutter.','To je moja mama.','To je moje máma.'],['Ich habe einen Bruder.','Mám brata.','Mám bratra.'],['Mein Freund heißt Lukas.','Môj kamarát sa volá Lukas.','Můj kamarád se jmenuje Lukas.'],['Meine Familie ist klein.','Moja rodina je malá.','Moje rodina je malá.'],['Er hat zwei Kinder.','Má dve deti.','Má dvě děti.'],['Hast du eine Freundin?','Máš priateľku?','Máš přítelkyni?']]},
+{t:'Zeit & Uhrzeit',n:{sk:'Uhrzeit: o + Ordinalzahl: o tretej (um 3), o piatej (um 5).',cs:'Uhrzeit: v/ve + Zahl: ve tři (um 3), v pět (um 5).'},
+w:[['morgen','zajtra','zítra'],['gestern','včera','včera'],['morgens','ráno','ráno'],['abends','večer','večer'],['später','neskôr','později'],['Tag','deň','den'],['Woche','týždeň','týden'],['Stunde / Uhr','hodina','hodina'],['Wie spät ist es?','Koľko je hodín?','Kolik je hodin?'],['um drei','o tretej','ve tři'],['zu Hause','doma','doma'],['Bis morgen!','Do zajtra!','Do zítřka!']],
+s:[['Bis morgen!','Do zajtra!','Do zítřka!'],['Heute habe ich keine Zeit.','Dnes nemám čas.','Dnes nemám čas.'],['Wie spät ist es?','Koľko je hodín?','Kolik je hodin?'],['Wir gehen um drei.','Ideme o tretej.','Jdeme ve tři.'],['Später, bitte.','Neskôr, prosím.','Později, prosím.'],['Abends bin ich zu Hause.','Večer som doma.','Večer jsem doma.']]},
+{t:'Essen & Einkaufen',n:{sk:'„Ich habe Hunger“ heißt wörtlich „ich bin hungrig“: Som hladný (Frau: hladná).',cs:'„Ich habe Hunger“: Mám hlad – wie im Deutschen.'},
+w:[['Brot','chlieb','chleba'],['Käse','syr','sýr'],['Fleisch','mäso','maso'],['Obst','ovocie','ovoce'],['Gemüse','zelenina','zelenina'],['Apfel','jablko','jablko'],['Geschäft','obchod','obchod'],['ich kaufe','kúpim','koupím'],['teuer','drahý','drahý'],['billig','lacný','levný'],['Ich habe Hunger.','Som hladný.','Mám hlad.'],['zu (sehr)','príliš','moc']],
+s:[['Ich habe Hunger.','Som hladný.','Mám hlad.'],['Ein Kilo Äpfel, bitte.','Kilo jabĺk, prosím.','Kilo jablek, prosím.'],['Das ist zu teuer.','To je príliš drahé.','To je moc drahé.'],['Wo ist ein Geschäft?','Kde je obchod?','Kde je obchod?'],['Ich kaufe Brot und Käse.','Kúpim chlieb a syr.','Koupím chleba a sýr.'],['Ich esse kein Fleisch.','Nejem mäso.','Nejím maso.']]},
+{t:'Wege & Orte',n:{sk:'Ort vs. Richtung: vľavo = links (wo), doľava = nach links (wohin).',cs:'Ort vs. Richtung: vlevo = links (wo), doleva = nach links (wohin).'},
+w:[['links (wo)','vľavo','vlevo'],['nach links','doľava','doleva'],['rechts','vpravo','vpravo'],['geradeaus','rovno','rovně'],['nah','blízko','blízko'],['weit','ďaleko','daleko'],['Bahnhof','stanica','nádraží'],['Straße','ulica','ulice'],['Stadt','mesto','město'],['Haltestelle','zastávka','zastávka'],['dann','potom','pak'],['Zentrum','centrum','centrum']],
+s:[['Wo ist der Bahnhof?','Kde je stanica?','Kde je nádraží?'],['Ist das weit?','Je to ďaleko?','Je to daleko?'],['Nein, das ist nah.','Nie, je to blízko.','Ne, je to blízko.'],['Gehen Sie geradeaus und dann links.','Choďte rovno a potom doľava.','Jděte rovně a pak doleva.'],['Wie komme ich ins Zentrum?','Ako sa dostanem do centra?','Jak se dostanu do centra?'],['Die Haltestelle ist rechts.','Zastávka je vpravo.','Zastávka je vpravo.']]},
+{t:'Mögen & Wollen',n:{sk:'Páči sa mi = es gefällt mir. Mám rád = ich mag (Frau: mám rada). Radšej = lieber.',cs:'Líbí se mi = es gefällt mir. Mám rád = ich mag (Frau: mám ráda). Radši = lieber.'},
+w:[['Das gefällt mir.','Páči sa mi to.','Líbí se mi to.'],['ich mag','mám rád','mám rád'],['lieber','radšej','radši'],['ich will nicht','nechcem','nechci'],['schön','pekný','hezký'],['schlecht','zlý','špatný'],['Was willst du?','Čo chceš?','Co chceš?'],['Hast du Lust?','Máš chuť?','Máš chuť?'],['zusammen','spolu','spolu'],['Gehen wir!','Poďme!','Pojďme!'],['Musik','hudba','hudba'],['ich trinke','pijem','piju']],
+s:[['Das gefällt mir sehr.','Veľmi sa mi to páči.','Moc se mi to líbí.'],['Ich mag Musik.','Mám rád hudbu.','Mám rád hudbu.'],['Ich trinke lieber Tee.','Radšej pijem čaj.','Radši piju čaj.'],['Ich will nicht gehen.','Nechcem ísť.','Nechci jít.'],['Hast du Lust auf Kino?','Máš chuť ísť do kina?','Máš chuť jít do kina?'],['Gehen wir zusammen!','Poďme spolu!','Pojďme spolu!']]},
+{t:'Beschreiben',n:{sk:'Adjektive passen sich an: veľký dom, veľká izba, veľké mesto.',cs:'Adjektive passen sich an: velký dům, velká ulice, velké město.'},
+w:[['groß','veľký','velký'],['klein','malý','malý'],['neu','nový','nový'],['alt','starý','starý'],['viel','veľa','hodně'],['wenig','málo','málo'],['warm','teplý','teplý'],['kalt','studený','studený'],['leicht','ľahký','lehký'],['schwer','ťažký','těžký'],['interessant','zaujímavý','zajímavý'],['Auto','auto','auto']],
+s:[['Das Auto ist neu.','Auto je nové.','Auto je nové.'],['Die Stadt ist sehr groß.','Mesto je veľmi veľké.','Město je moc velké.'],['{L} ist nicht leicht.','Slovenčina nie je ľahká.','Čeština není lehká.'],['Ich habe wenig Zeit.','Mám málo času.','Mám málo času.'],['Das ist interessant!','To je zaujímavé!','To je zajímavé!'],['Das Wasser ist kalt.','Voda je studená.','Voda je studená.']]},
+{t:'Was war gestern?',n:{sk:'Vergangenheit: -l + som. Mann: bol som, Frau: bola som. Er/sie ohne som: bol, bola.',cs:'Vergangenheit: -l + jsem. Mann: byl jsem, Frau: byla jsem. Er/sie ohne jsem: byl, byla.'},
+g:{sk:`<h4>Vergangenheit</h4><table><tr><td>byť</td><td>bol / bola som</td></tr><tr><td>mať</td><td>mal som</td></tr><tr><td>ísť</td><td>išiel som</td></tr><tr><td>robiť</td><td>robil som</td></tr></table>`,cs:`<h4>Vergangenheit</h4><table><tr><td>být</td><td>byl / byla jsem</td></tr><tr><td>mít</td><td>měl jsem</td></tr><tr><td>jít</td><td>šel jsem</td></tr><tr><td>dělat</td><td>dělal jsem</td></tr></table>`},
+w:[['ich war (Mann)','bol som','byl jsem'],['ich war (Frau)','bola som','byla jsem'],['ich hatte','mal som','měl jsem'],['ich habe gemacht','robil som','dělal jsem'],['ich bin gegangen','išiel som','šel jsem'],['ich habe gesehen','videl som','viděl jsem'],['ich habe gegessen','jedol som','jedl jsem'],['Es war super.','Bolo to super.','Bylo to super.'],['Was hast du gemacht?','Čo si robil?','Co jsi dělal?'],['nach Hause','domov','domů'],['müde','unavený','unavený'],['ihn','ho','ho']],
+s:[['Gestern war ich in Wien.','Včera som bol vo Viedni.','Včera jsem byl ve Vídni.'],['Was hast du gestern gemacht?','Čo si včera robil?','Co jsi včera dělal?'],['Es war super!','Bolo to super!','Bylo to super!'],['Ich habe ihn gesehen.','Videl som ho.','Viděl jsem ho.'],['Ich bin nach Hause gegangen.','Išiel som domov.','Šel jsem domů.'],['Sie war müde.','Bola unavená.','Byla unavená.']]},
+{t:'Pläne & Zukunft',n:{sk:'Zukunft: budem + Infinitiv (budem pracovať). Bei ísť: pôjdem. Vollendete Verben: prídem = ich werde kommen.',cs:'Zukunft: budu + Infinitiv (budu pracovat). Bei jít: půjdu. Vollendete Verben: přijdu = ich werde kommen.'},
+w:[['ich werde','budem','budu'],['ich werde gehen','pôjdem','půjdu'],['ich komme (gleich)','prídem','přijdu'],['Wir sehen uns.','Uvidíme sa.','Uvidíme se.'],['am Wochenende','cez víkend','o víkendu'],['vielleicht','možno','možná'],['sicher','určite','určitě'],['bald','čoskoro','brzy'],['nächste Woche','budúci týždeň','příští týden'],['Urlaub','dovolenka','dovolená'],['Plan','plán','plán'],['ich werde arbeiten','budem pracovať','budu pracovat']],
+s:[['Morgen werde ich arbeiten.','Zajtra budem pracovať.','Zítra budu pracovat.'],['Wir sehen uns am Wochenende.','Uvidíme sa cez víkend.','Uvidíme se o víkendu.'],['Ich komme vielleicht später.','Možno prídem neskôr.','Možná přijdu později.'],['Nächste Woche habe ich Urlaub.','Budúci týždeň mám dovolenku.','Příští týden mám dovolenou.'],['Ich komme sicher.','Určite prídem.','Určitě přijdu.'],['Wir sehen uns bald!','Čoskoro sa uvidíme!','Brzy se uvidíme!']]},
+{t:'Wochentage & Treffen',n:{sk:'„am Montag“ = v pondelok, v stredu, vo štvrtok, v sobotu, v nedeľu.',cs:'„am Montag“ = v pondělí, v úterý, ve středu, ve čtvrtek, v sobotu, v neděli.'},
+w:[['Montag','pondelok','pondělí'],['Dienstag','utorok','úterý'],['Mittwoch','streda','středa'],['Donnerstag','štvrtok','čtvrtek'],['Freitag','piatok','pátek'],['Samstag','sobota','sobota'],['Sonntag','nedeľa','neděle'],['Hast du Zeit?','Máš čas?','Máš čas?'],['wir treffen uns','stretneme sa','sejdeme se'],['Passt dir …?','Vyhovuje ti …?','Hodí se ti …?'],['frei','voľný','volný'],['Um wie viel Uhr?','O koľkej?','V kolik?']],
+s:[['Hast du am Freitag Zeit?','Máš v piatok čas?','Máš v pátek čas?'],['Treffen wir uns am Samstag?','Stretneme sa v sobotu?','Sejdeme se v sobotu?'],['Am Montag arbeite ich.','V pondelok pracujem.','V pondělí pracuju.'],['Passt dir Sonntag?','Vyhovuje ti nedeľa?','Hodí se ti neděle?'],['Um wie viel Uhr?','O koľkej?','V kolik?'],['Am Mittwoch bin ich frei.','V stredu som voľný.','Ve středu mám volno.']]},
+{t:'Schule & Arbeit',n:{sk:'chodiť do školy = (regelmäßig) zur Schule gehen. Mám veľa práce = ich habe viel Arbeit.',cs:'chodit do školy = (regelmäßig) zur Schule gehen. Mám hodně práce = ich habe viel Arbeit.'},
+w:[['Schule','škola','škola'],['Arbeit','práca','práce'],['Lehrer','učiteľ','učitel'],['Schüler','žiak','žák'],['Prüfung','skúška','zkouška'],['Hausübung','domáca úloha','domácí úkol'],['Computer','počítač','počítač'],['Chef','šéf','šéf'],['Pause','prestávka','přestávka'],['ich studiere','študujem','studuju'],['ich gehe (regelmäßig)','chodím','chodím'],['Wo arbeitest du?','Kde pracuješ?','Kde pracuješ?']],
+s:[['Ich gehe noch zur Schule.','Ešte chodím do školy.','Ještě chodím do školy.'],['Morgen habe ich eine Prüfung.','Zajtra mám skúšku.','Zítra mám zkoušku.'],['Wo arbeitest du?','Kde pracuješ?','Kde pracuješ?'],['Ich studiere Informatik.','Študujem informatiku.','Studuju informatiku.'],['Jetzt ist Pause.','Teraz je prestávka.','Teď je přestávka.'],['Ich habe viel Arbeit.','Mám veľa práce.','Mám hodně práce.']]},
+{t:'Freizeit & Hobbys',n:{sk:'Gern etwas tun: rád + Verb: Rád cestujem (Frau: rada).',cs:'Gern etwas tun: rád + Verb: Rád cestuju (Frau: ráda).'},
+w:[['Fußball','futbal','fotbal'],['spielen','hrať','hrát'],['ich spiele','hrám','hraju'],['hören','počúvať','poslouchat'],['lesen','čítať','číst'],['Film','film','film'],['Sport','šport','sport'],['schwimmen','plávať','plavat'],['Freizeit','voľný čas','volný čas'],['reisen','cestovať','cestovat'],['Kino','kino','kino'],['gern','rád','rád']],
+s:[['Ich spiele Fußball.','Hrám futbal.','Hraju fotbal.'],['Was machst du in der Freizeit?','Čo robíš vo voľnom čase?','Co děláš ve volném čase?'],['Ich höre gern Musik.','Rád počúvam hudbu.','Rád poslouchám hudbu.'],['Gehen wir ins Kino?','Pôjdeme do kina?','Půjdeme do kina?'],['Ich reise gern.','Rád cestujem.','Rád cestuju.'],['Spielst du auch?','Hráš aj ty?','Hraješ taky?']]},
+{t:'Wetter & Smalltalk',n:{sk:'Wetter ohne „es“: Prší = es regnet. Je teplo = es ist warm.',cs:'Wetter ohne „es“: Prší = es regnet. Je teplo = es ist warm.'},
+w:[['Wetter','počasie','počasí'],['Sonne','slnko','slunce'],['Es regnet.','Prší.','Prší.'],['Schnee','sneh','sníh'],['es ist warm','je teplo','je teplo'],['es ist kalt','je zima','je zima'],['wieder','zase','zase'],['Was gibt’s Neues?','Čo je nové?','Co je nového?'],['Alles gut.','Všetko v poriadku.','Všechno v pohodě.'],['Wochenende','víkend','víkend'],['Wirklich?','Naozaj?','Opravdu?'],['dein','tvoj','tvůj']],
+s:[['Heute ist es warm.','Dnes je teplo.','Dnes je teplo.'],['Es regnet schon wieder.','Zase prší.','Zase prší.'],['Was gibt’s Neues?','Čo je nové?','Co je nového?'],['Alles gut, danke.','Všetko v poriadku, ďakujem.','Všechno v pohodě, děkuju.'],['Wie war dein Wochenende?','Aký bol tvoj víkend?','Jaký byl tvůj víkend?'],['Wirklich? Super!','Naozaj? Super!','Opravdu? Super!']]},
+{t:'Gefühle & Gesundheit',n:{sk:'Schmerzen: Bolí ma … (es schmerzt mich): Bolí ma hlava.',cs:'Schmerzen: Bolí mě … (es schmerzt mich): Bolí mě hlava.'},
+w:[['müde','unavený','unavený'],['krank','chorý','nemocný'],['glücklich','šťastný','šťastný'],['traurig','smutný','smutný'],['Kopf','hlava','hlava'],['Mir tut … weh.','Bolí ma …','Bolí mě …'],['Arzt','lekár','doktor'],['Apotheke','lekáreň','lékárna'],['Mir geht es gut.','Mám sa dobre.','Mám se dobře.'],['Mir ist kalt.','Je mi zima.','Je mi zima.'],['Angst','strach','strach'],['einen Arzt','lekára','doktora']],
+s:[['Ich bin sehr müde.','Som veľmi unavený.','Jsem moc unavený.'],['Mir tut der Kopf weh.','Bolí ma hlava.','Bolí mě hlava.'],['Ich brauche einen Arzt.','Potrebujem lekára.','Potřebuju doktora.'],['Wo ist eine Apotheke?','Kde je lekáreň?','Kde je lékárna?'],['Mir geht es gut, danke.','Mám sa dobre, ďakujem.','Mám se dobře, děkuju.'],['Bist du krank?','Si chorý?','Jsi nemocný?']]},
+{t:'Meinung sagen',n:{sk:'Myslím si, že … = Ich denke, dass … Danach normaler Satz.',cs:'Myslím, že … = Ich denke, dass … Danach normaler Satz.'},
+w:[['Ich denke, dass …','Myslím si, že …','Myslím, že …'],['meiner Meinung nach','podľa mňa','podle mě'],['Ich stimme zu.','Súhlasím.','Souhlasím.'],['Ich stimme nicht zu.','Nesúhlasím.','Nesouhlasím.'],['Das stimmt.','To je pravda.','To je pravda.'],['Du hast recht.','Máš pravdu.','Máš pravdu.'],['Das ist mir egal.','Je mi to jedno.','Je mi to jedno.'],['ehrlich gesagt','úprimne povedané','upřímně řečeno'],['eigentlich','vlastne','vlastně'],['genau','presne','přesně'],['Das ist besser.','To je lepšie.','To je lepší.'],['sicher nicht','určite nie','určitě ne']],
+s:[['Ich denke, dass das gut ist.','Myslím si, že je to dobré.','Myslím, že je to dobré.'],['Meiner Meinung nach ist das zu teuer.','Podľa mňa je to príliš drahé.','Podle mě je to moc drahé.'],['Du hast recht.','Máš pravdu.','Máš pravdu.'],['Das ist mir egal.','Je mi to jedno.','Je mi to jedno.'],['Ehrlich gesagt, ich weiß nicht.','Úprimne povedané, neviem.','Upřímně řečeno, nevím.'],['Ich stimme nicht zu.','Nesúhlasím.','Nesouhlasím.']]},
+{t:'Sätze verbinden',n:{sk:'Mit pretože, keď, aby, preto baust du lange Sätze. aby + l-Form: aby som vedel.',cs:'Mit protože, když, aby, proto baust du lange Sätze. aby + l-Form: abych mohl.'},
+w:[['weil','pretože','protože'],['deshalb','preto','proto'],['wenn / als','keď','když'],['falls','ak','jestli'],['damit','aby','aby'],['dass','že','že'],['zuerst','najprv','nejdřív'],['schließlich','nakoniec','nakonec'],['obwohl','hoci','i když'],['also','takže','takže'],['ich bleibe','zostanem','zůstanu'],['mit dem Bus','autobusom','autobusem']],
+s:[['Ich bleibe zu Hause, weil ich krank bin.','Zostanem doma, pretože som chorý.','Zůstanu doma, protože jsem nemocný.'],['Wenn ich Zeit habe, komme ich.','Keď budem mať čas, prídem.','Když budu mít čas, přijdu.'],['Zuerst Kaffee, dann Arbeit.','Najprv káva, potom práca.','Nejdřív káva, pak práce.'],['Ich lerne, damit ich sprechen kann.','Učím sa, aby som vedel hovoriť.','Učím se, abych mohl mluvit.'],['Es regnet, deshalb fahre ich mit dem Bus.','Prší, preto idem autobusom.','Prší, proto jedu autobusem.'],['Also, gehen wir!','Takže, poďme!','Takže, pojďme!']]},
+{t:'Mit, ohne, für',n:{sk:'Nach s (mit) kommt der Instrumental: s kamarátom, so mnou. Verkehrsmittel ohne Präposition: vlakom = mit dem Zug.',cs:'Nach s (mit) kommt der Instrumental: s kamarádem, se mnou. Verkehrsmittel ohne Präposition: vlakem = mit dem Zug.'},
+w:[['mit mir','so mnou','se mnou'],['mit dir','s tebou','s tebou'],['für dich','pre teba','pro tebe'],['ohne','bez','bez'],['zu mir','ku mne','ke mně'],['bei mir','u mňa','u mě'],['mit dem Zug','vlakom','vlakem'],['mit Freunden','s kamarátmi','s kamarády'],['von','od','od'],['du gehst mit','pôjdeš','půjdeš'],['Komm!','Príď!','Přijď!'],['bei Freunden','u kamarátov','u kamarádů']],
+s:[['Kommst du mit mir?','Pôjdeš so mnou?','Půjdeš se mnou?'],['Das ist für dich.','To je pre teba.','To je pro tebe.'],['Ich fahre mit dem Zug.','Idem vlakom.','Jedu vlakem.'],['Komm zu mir!','Príď ku mne!','Přijď ke mně!'],['Ich bin bei Freunden.','Som u kamarátov.','Jsem u kamarádů.'],['Kaffee ohne Zucker.','Káva bez cukru.','Káva bez cukru.']]},
+{t:'Wo & wohin',n:{sk:'Wo? v/na + Lokativ (v meste). Wohin? do + Genitiv (do mesta).',cs:'Wo? v/na + Lokativ (ve městě). Wohin? do + Genitiv (do města).'},
+g:{sk:`<table><tr><td>Som v meste.</td><td>Idem do mesta.</td></tr><tr><td>Som v škole.</td><td>Idem do školy.</td></tr><tr><td>Som v kine.</td><td>Idem do kina.</td></tr><tr><td>Som vo Viedni.</td><td>Idem do Viedne.</td></tr></table>`,cs:`<table><tr><td>Jsem ve městě.</td><td>Jdu do města.</td></tr><tr><td>Jsem ve škole.</td><td>Jdu do školy.</td></tr><tr><td>Jsem v kině.</td><td>Jdu do kina.</td></tr><tr><td>Jsem ve Vídni.</td><td>Jedu do Vídně.</td></tr></table>`},
+w:[['in der Stadt','v meste','ve městě'],['in die Stadt','do mesta','do města'],['in der Schule','v škole','ve škole'],['in die Schule','do školy','do školy'],['am Bahnhof','na stanici','na nádraží'],['im Kino','v kine','v kině'],['ins Kino','do kina','do kina'],['in Österreich','v Rakúsku','v Rakousku'],['nach Wien','do Viedne','do Vídně'],['aus Wien','z Viedne','z Vídně'],['ich fahre','idem','jedu'],['wir sind','sme','jsme']],
+s:[['Ich bin in der Stadt.','Som v meste.','Jsem ve městě.'],['Ich fahre nach Wien.','Idem do Viedne.','Jedu do Vídně.'],['Wir sind im Kino.','Sme v kine.','Jsme v kině.'],['Gehst du ins Kino?','Ideš do kina?','Jdeš do kina?'],['Er ist zu Hause.','Je doma.','Je doma.'],['Ich komme aus Wien.','Som z Viedne.','Jsem z Vídně.']]},
+{t:'Telefon & Nachrichten',n:{sk:'Zavolám ti / Napíšem ti: vollendete Verben = „ich werde (gleich)“.',cs:'Zavolám ti / Napíšu ti: vollendete Verben = „ich werde (gleich)“.'},
+w:[['Hallo? (Telefon)','Haló?','Haló?'],['anrufen','zavolať','zavolat'],['Ich rufe dich an.','Zavolám ti.','Zavolám ti.'],['Ich schreibe dir.','Napíšem ti.','Napíšu ti.'],['Nachricht','správa','zpráva'],['Handy','mobil','mobil'],['Nummer','číslo','číslo'],['Ich höre dich nicht.','Nepočujem ťa.','Neslyším tě.'],['gleich / sofort','hneď','hned'],['Wer ruft an?','Kto volá?','Kdo volá?'],['Schreib mir!','Napíš mi!','Napiš mi!'],['Akku leer','vybitá baterka','vybitý mobil']],
+s:[['Ich rufe dich morgen an.','Zajtra ti zavolám.','Zítra ti zavolám.'],['Schreib mir eine Nachricht!','Napíš mi správu!','Napiš mi zprávu!'],['Was ist deine Nummer?','Aké je tvoje číslo?','Jaké je tvoje číslo?'],['Ich höre dich nicht gut.','Nepočujem ťa dobre.','Neslyším tě dobře.'],['Ich komme gleich.','Hneď prídem.','Hned přijdu.'],['Mein Akku ist leer.','Mám vybitú baterku.','Mám vybitý mobil.']]},
+{t:'Reisen & Hotel',n:{sk:'Máte …? = Haben Sie …? Damit fragst du nach allem: Máte voľnú izbu?',cs:'Máte …? = Haben Sie …? Damit fragst du nach allem: Máte volný pokoj?'},
+w:[['Zimmer','izba','pokoj'],['Reservierung','rezervácia','rezervace'],['Schlüssel','kľúč','klíč'],['Frühstück','raňajky','snídaně'],['Fahrkarte','lístok','jízdenka'],['Zug','vlak','vlak'],['Flughafen','letisko','letiště'],['Koffer','kufor','kufr'],['Nacht','noc','noc'],['Haben Sie …?','Máte …?','Máte …?'],['Wann fährt …?','Kedy ide …?','Kdy jede …?'],['für zwei Nächte','na dve noci','na dvě noci']],
+s:[['Haben Sie ein freies Zimmer?','Máte voľnú izbu?','Máte volný pokoj?'],['Ich habe eine Reservierung.','Mám rezerváciu.','Mám rezervaci.'],['Für zwei Nächte, bitte.','Na dve noci, prosím.','Na dvě noci, prosím.'],['Eine Fahrkarte nach Wien, bitte.','Jeden lístok do Viedne, prosím.','Jednu jízdenku do Vídně, prosím.'],['Wann fährt der Zug?','Kedy ide vlak?','Kdy jede vlak?'],['Wo ist mein Koffer?','Kde je môj kufor?','Kde je můj kufr?']]},
+{t:'Probleme lösen',n:{sk:'Môžete mi pomôcť? ist der wichtigste Satz, wenn etwas schiefgeht.',cs:'Můžete mi pomoct? ist der wichtigste Satz, wenn etwas schiefgeht.'},
+w:[['Problem','problém','problém'],['Können Sie mir helfen?','Môžete mi pomôcť?','Můžete mi pomoct?'],['Ich habe verloren','stratil som','ztratil jsem'],['Pass','pas','pas'],['Polizei','polícia','policie'],['Es funktioniert nicht.','Nefunguje to.','Nefunguje to.'],['Was ist passiert?','Čo sa stalo?','Co se stalo?'],['Keine Sorge.','Neboj sa.','Neboj se.'],['alles','všetko','všechno'],['in Ordnung','v poriadku','v pořádku'],['Ruf … an!','Zavolaj …!','Zavolej …!'],['Man hat mir … gestohlen.','Ukradli mi …','Ukradli mi …']],
+s:[['Können Sie mir helfen?','Môžete mi pomôcť?','Můžete mi pomoct?'],['Ich habe meinen Pass verloren.','Stratil som pas.','Ztratil jsem pas.'],['Mein Handy funktioniert nicht.','Môj mobil nefunguje.','Můj mobil nefunguje.'],['Was ist passiert?','Čo sa stalo?','Co se stalo?'],['Keine Sorge, alles ist in Ordnung.','Neboj sa, všetko je v poriadku.','Neboj se, všechno je v pořádku.'],['Man hat mir das Handy gestohlen.','Ukradli mi mobil.','Ukradli mi mobil.']]},
+{t:'Erzählen',n:{sk:'Mit zrazu, našťastie, bohužiaľ und potom erzählst du eine ganze Geschichte.',cs:'Mit najednou, naštěstí, bohužel und potom erzählst du eine ganze Geschichte.'},
+w:[['Geschichte','príbeh','příběh'],['erzählen','rozprávať','vyprávět'],['etwas','niečo','něco'],['Es ist passiert.','Stalo sa to.','Stalo se to.'],['plötzlich','zrazu','najednou'],['zum Glück','našťastie','naštěstí'],['leider','bohužiaľ','bohužel'],['zu spät','príliš neskoro','moc pozdě'],['wir haben gelacht','smiali sme sa','smáli jsme se'],['das Ende','koniec','konec'],['weißt du?','vieš?','víš?'],['Erzähl!','Rozprávaj!','Vyprávěj!']],
+s:[['Gestern ist etwas passiert.','Včera sa niečo stalo.','Včera se něco stalo.'],['Plötzlich hat es geregnet.','Zrazu pršalo.','Najednou pršelo.'],['Zum Glück hatte ich Zeit.','Našťastie som mal čas.','Naštěstí jsem měl čas.'],['Leider war es zu spät.','Bohužiaľ bolo príliš neskoro.','Bohužel bylo moc pozdě.'],['Wir haben viel gelacht.','Veľa sme sa smiali.','Hodně jsme se smáli.'],['Erzähl mir alles!','Rozprávaj mi všetko!','Vyprávěj mi všechno!']]}
+];
+// Stufen des Sprech-Pfads (Index der ersten Einheit)
+const CORE_STAGES={0:'Stufe 1 · Überleben',7:'Stufe 2 · Alltag',14:'Stufe 3 · Gespräche',22:'Stufe 4 · Fließend sprechen'};
+
 // Inhalt aus "Colloquial Slovak" (Naughton), Kap. 1–16: Vokabeln aus den Lektionen, Grammatik in eigenen Worten.
 const BOOK=[
 {t:'Kap. 1: Ako sa máte?',e:'👋',
@@ -326,20 +426,25 @@ const U=[
 {t:'Meinungen',e:'🗣️',w:[['Myslím si, že…','Ich denke, dass …'],['Podľa mňa','Meiner Meinung nach'],['Súhlasím','Ich stimme zu'],['Nesúhlasím','Ich sehe das anders'],['Máte pravdu','Sie haben recht'],['Mýlite sa','Sie irren sich'],['Je to pravda','Es ist wahr'],['To je zaujímavé','Das ist interessant'],['Nezáleží na tom','Das ist egal'],['Určite nie','Bestimmt nicht']]}
 ];
 U.splice(18,0,...BOOK);
+const LGI=LG.code==='sk'?1:2,DE=t=>t.replace('{L}',LG.name),CORE0=U.length;
+CORE.forEach(c=>U.push({t:c.t,e:'',w:c.w.map(r=>[r[LGI],DE(r[0])]),s:c.s.map(r=>[r[LGI],DE(r[0])]),g:c.g?c.g[LG.code]:''}));
 const ALL=U.flatMap(u=>u.w);
 const NOTES={14:'Slowakisch wird so gesprochen, wie es geschrieben wird. Betonung immer auf der 1. Silbe. Ein Akzent (á, é, í …) macht den Vokal lang.',0:'Dobrý deň ist höflich, Ahoj ist locker (Hallo und Tschüss). Siezen: Ako sa máte? Unter Freunden: Ako sa máš?',8:'Diese Wörter kommen in fast jedem Satz vor. „ja“ und „ty“ lässt man oft weg, die Verbendung zeigt die Person.',9:'Fragen: Fragewort + Verb. Ohne Fragewort einfach den Satz mit Fragezeichen sagen.',1:'1–4 ändern sich nach Geschlecht (jeden, jedna, jedno). Ab 5 bleibt das Wort gleich.',13:'Das sind fertige Bausteine. Lerne sie als ganze Sätze auswendig.',2:'Das sind Grundformen (meist auf -ť). Konjugation: robím, robíš, robí, robíme, robíte, robia.',11:'Mehr Grundformen. Bei „učiť sa“ und „volať sa“ gehört „sa“ dazu (reflexiv): Volám sa Marcel.',10:'Adjektive passen sich an: dobrý (m.), dobrá (w.), dobré (s.).',15:'Farben sind Adjektive und enden wie dobrý: červený dom, červená tabuľa, červené auto.',12:'Adverbien bleiben unverändert. Bei „nikdy“ steht zusätzlich die Verneinung: Nikdy nejem mäso.',4:'Endung -a ist oft weiblich (matka), Konsonant oft männlich (otec). Es gibt keine Artikel.',5:'Nach „chcem“ steht der Akkusativ: voda → Chcem vodu. Dobrú chuť = Guten Appetit.',6:'Wochentage schreibt man klein. Dnes je pondelok = Heute ist Montag.',3:'Jedes Nomen hat ein Geschlecht: mesto (s.), ulica (w.), obchod (m.). Keine Artikel.',7:'Wichtige Überlebenssätze für unterwegs. „Kde je…?“ + Nomen: Kde je stanica?',16:'Viele IT-Wörter sind international (server, program, internet). Nomen mit Geschlecht lernen: práca (w.), súbor (m.).',17:'Wetter mit „je“: Je teplo = Es ist warm. Prší = Es regnet. Sneží = Es schneit.'};
 BOOK.forEach((b,i)=>NOTES[18+i]=b.n);
-const ORDER=[14,18,0,8,9,1,13, 19,2,20,4,5,21,3,22,6,43,15,10, 23,24,25,26,27,28,29,7,40,41,39,53, 11,12,30,31,32,33,34,35,36,37,38,42,16,17,44, 45,46,47,48,49,50,51,52,54,55];
-const LVL={14:'Stufe 1 · Erste Schritte',19:'Stufe 2 · Alltag',23:'Stufe 3 · Unterwegs',11:'Stufe 4 · Fortgeschritten',45:'Stufe 5 · Grammatik-Profi'},HUE=[210,160,28,280,340];
+CORE.forEach((c,i)=>NOTES[CORE0+i]=c.n[LG.code]);
+const OLD_ORDER=[14,18,0,8,9,1,13, 19,2,20,4,5,21,3,22,6,43,15,10, 23,24,25,26,27,28,29,7,40,41,39,53, 11,12,30,31,32,33,34,35,36,37,38,42,16,17,44, 45,46,47,48,49,50,51,52,54,55];
+const ORDER=[...CORE.map((_,i)=>CORE0+i),...OLD_ORDER];
+const LVL={};Object.entries(CORE_STAGES).forEach(([k,v])=>LVL[CORE0+ +k]=v);if(OLD_ORDER.length)LVL[OLD_ORDER[0]]='Stufe 5 · Vertiefung & Buch';
+const HUE=[210,160,28,280,340];
 Object.assign(NOTES,{44:'Gefühle ausdrücken: „Mám ťa rád“ = Ich mag dich. „Teším sa“ = Ich freue mich (auf etwas).',45:'Akkusativ (wen/was): -a wird zu -u bei weiblichen Nomen: kniha → knihu, voda → vodu. Männlich belebt: pes → psa.',46:'Genitiv (wessen/ohne/aus): nach bez, do, z, od, vedľa. Männlich: -a/-u (cukru), weiblich: -y/-e (školy).',47:'Lokativ (wo): immer mit Präposition v, na, o, po. Endung -e/-i: v meste, na stanici. Dativ (wem): bratovi, tebe.',48:'Instrumental (womit/wer): s + Instrumental. Endungen: -om (männlich), -ou (weiblich): s kamarátom, s mamou.',49:'Vergangenheit: l-Form + som/si: bol som (m.), bola som (w.). Die Person steckt im Hilfsverb: bol si, bol, boli sme.',50:'Zukunft: „byť“ in Zukunft (budem, budeš, bude …) + Infinitiv: budem pracovať. Bewegungsverben: pôjdem, prídem.',51:'Steigerung: -ší / -ejší: veľký → väčší → najväčší. Unregelmäßig: dobrý → lepší → najlepší.',52:'Bindewörter verbinden Sätze. Vor „že“, „aby“, „pretože“ steht ein Komma: Neviem, či príde.',53:'Wegbeschreibung: Imperativ (Höflichkeit): choďte, odbočte, pokračujte. „Doľava“ = nach links (Richtung), „vľavo“ = links (Ort).',54:'Höfliche Fragen mit „vy“ (Sie): Kde pracujete? Máte rodinu? Alter: Mám dvadsať rokov (wörtlich: Ich habe 20 Jahre).',55:'Meinungen: „Myslím si, že …“ + Nebensatz. Zustimmung: Súhlasím. „Nesúhlasím“ klingt höflich-direkt.'});
 Object.assign(NOTES,{38:'Hobbys: „Hrám hokej“ = Ich spiele Eishockey. Verben enden meist auf -ť: plávať, behať.',39:'Bei Schmerzen: „Bolí ma …“ + Körperteil (Nominativ): Bolí ma hlava. Im Notfall: záchranka, Nummer 112.',40:'Im Hotel: „Izba“ = Zimmer, „ôžko“ = Bett. Zimmer: jednolôžková (ein Bett), dvojlôžková (zwei Betten).',41:'Verkehr und Fahrpläne. „Odchod“ = Abfahrt, „príchod“ = Ankunft. Oft auf Tafeln am Bahnhof.',42:'Telefon und Internet. Viele Wörter sind international: mobil, wifi, e-mail, aplikácia.',43:'Monate schreibt man klein: v januári (im Januar), v máji (im Mai). Zahlenmonate: prvý, druhý …'});
 Object.assign(NOTES,{34:'Körperteile. Die meisten kommen im Alltag vor: Bolí ma hlava = Mein Kopf tut weh.',35:'Möbel und Räume. Nomen mit Geschlecht: stôl (m.), posteľ (w.), okno (s.).',36:'Berufe sagt man ohne Artikel: Som učiteľ. Weiblich oft mit -ka: učiteľka, lekárka.',37:'Länder enden meist auf -o: Slovensko, Rakúsko. „Som z“ + Land: Som z Rakúska.'});
-const LS=ORDER.flatMap(u=>Array.from({length:Math.ceil(U[u].w.length/6)},(_,n)=>({u,n,w:U[u].w.slice(n*6,n*6+6)})));
+const LS=ORDER.flatMap(u=>{const k=Math.ceil(U[u].w.length/6);return Array.from({length:k},(_,n)=>({u,n,w:U[u].w.slice(n*6,n*6+6),s:(U[u].s||[]).filter((_,i)=>i%k===n)}))});
 const PM={dž:'dsch',dz:'dz',ch:'ch',č:'tsch',š:'sch',ž:'sch',c:'z',z:'s',s:'ss',v:'w',ď:'dj',ť:'tj',ň:'nj',ľ:'lj',ĺ:'ll',ô:'uo',ä:'ä',y:'i',ý:'ii',á:'aa',é:'ee',í:'ii',ó:'oo',ú:'uu',ŕ:'rr'};
 const pron=w=>w.toLowerCase().replace(/dž|dz|ch|[čšžczsvďťňľĺôäyýáéíóúŕ]/g,m=>PM[m]);
 let S={xp:0,done:{},l:{},seen:{},st:0,day:'',popDay:''};
-try{const s=localStorage.getItem('sk-app2');if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
-const save=()=>{try{localStorage.setItem('sk-app2',JSON.stringify(S))}catch(e){}};
+try{const s=localStorage.getItem(LG.key);if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem(LG.key,JSON.stringify(S))}catch(e){}};
 const K=i=>LS[i].u+':'+LS[i].n;
 if(!S.v){// alte Fortschritte hingen am Index; Kap. 1–16 (Einheit 18–33) haben neuen Inhalt und starten neu
   const OLDN=[12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,10,12,12,11,11,10,10,10,10,10,10,10,10,10,10,10,12,12,12,12,12,12,12,12,12,12,10,10,10,10,10,10,10,10,10,10,10,10];
@@ -349,7 +454,7 @@ if(!S.v){// alte Fortschritte hingen am Index; Kap. 1–16 (Einheit 18–33) hab
 const $=s=>document.querySelector(s),main=$('#main');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[?!.,…]/g,'').replace(/\s+/g,' ').trim();
-const say=t=>{try{if(window.Android){Android.speak(t);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='sk-SK';speechSynthesis.speak(u)}catch(e){}};
+const say=t=>{try{if(window.Android){Android.speak(t);return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LG.bcp;speechSynthesis.speak(u)}catch(e){}};
 const RANK=['Nováčik','Turista','Študent','Hovorca','Expert','Majster','Legenda'];
 const hud=()=>{const L=Math.floor(Math.sqrt(S.xp/60))+1;$('#lv').textContent='LV '+L;$('#lv').title=RANK[Math.min(L-1,6)];$('#xp').textContent=S.xp+' XP';$('#hp').textContent=streak()+' DNI'};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -424,37 +529,51 @@ function words(){
 }
 
 function tips(){
-  main.innerHTML=HD('TIPY · AUSSPRACHE, GRAMMATIK, LERNEN','Ako sa učiť')+`
-<div class="card"><h3>🔊 Aussprache</h3><ul>
+  main.innerHTML=HD('TIPY · AUSSPRACHE, GRAMMATIK, LERNEN','Ako sa učiť')+`<div class="card"><h3>🔊 Aussprache</h3><ul>
 <li><b>Betonung</b> immer auf der <b>ersten Silbe</b>.</li>
 <li><b>č</b> = tsch, <b>š</b> = sch, <b>ž</b> = stimmhaftes sch (wie „Genie“), <b>c</b> = z (ts), <b>j</b> = j.</li>
-<li><b>ď, ť, ň, ľ</b> = weich, Zunge am Gaumen (wie „Ď“ in Pjotr).</li>
+<li><b>ď, ť, ň, ľ</b> = weich, Zunge am Gaumen.</li>
 <li><b>ô</b> = „uo“, <b>ä</b> = offenes „e“, <b>ch</b> = wie in „Dach“.</li>
 <li><b>á é í ó ú ý</b> = lang. Länge nie überspringen, sie ändert die Bedeutung.</li>
 <li><b>r, l</b> können Silben bilden: <i>vlk</i> (Wolf), <i>krk</i> (Hals).</li></ul></div>
 <div class="card"><h3>📖 Grammatik-Basics</h3><ul>
-<li><b>Keine Artikel</b> (kein der/die/das). Das erspart dir viel.</li>
-<li><b>7 Fälle</b>: nom., gen., dat., akk., lok., instr. (Vokativ selten). Lerne Fälle immer mit Beispielsatz.</li>
-<li>Verben: <i>robím, robíš, robí, robíme, robíte, robia</i> (Endung zeigt die Person, „ja/ty“ meist weglassen).</li>
+<li><b>Keine Artikel</b> (kein der/die/das).</li>
+<li>Verben: <i>robím, robíš, robí, robíme, robíte, robia</i>. Die Endung zeigt die Person.</li>
 <li><b>ty</b> = du, <b>vy</b> = ihr / Sie (höflich).</li>
-<li><b>Aspekt</b>: fast jedes Verb hat ein unvollendetes und ein vollendetes Paar (<i>písať → napísať</i>).</li>
+<li><b>Aspekt</b>: fast jedes Verb hat ein Paar (<i>písať → napísať</i>).</li>
 <li>Verneinung mit <b>ne-</b> vor dem Verb: <i>nerozumiem</i>.</li></ul></div>
-<div class="card"><h3>📘 Grammatik aus dem Buch (Kap. 1–16)</h3>${BOOK.map(b=>`<details class="gr"><summary>${b.e} ${b.t}</summary>${b.g}</details>`).join('')}</div>
-<div class="card"><h3>🧠 Lern-Tipps</h3><ul>
-<li><b>10–15 Min täglich</b> schlägt 2 Std einmal pro Woche.</li>
-<li>Pro Lektion des Buchs: Dialog laut lesen, dann <b>mit der Aufnahme nachsprechen</b> (Shadowing).</li>
-<li>Wörter <b>im Satz</b> lernen, nicht einzeln. Beispiel: <i>Chcem ísť do kina.</i></li>
-<li>Vokabeln mit <b>Spaced Repetition</b> (Anki). Falsche Wörter öfter wiederholen.</li>
-<li>Erst die <b>Aussprache</b> sauber lernen, dann fällt Lesen leicht (Slowakisch ist lautgetreu).</li>
-<li>Übungen im Buch erst selbst lösen, dann im „Key to exercises“ prüfen.</li>
-<li>Kognaten nutzen: <i>kino, hotel, reštaurácia, autobus</i>. Achtung Falsche Freunde, z. B. <i>mesto</i> = Stadt, nicht „Messe“.</li>
-<li>Tschechisch ist sehr ähnlich, hilft beim Lesen und Hören.</li></ul></div>
-<div class="card"><h3>🗺️ Reihenfolge nach dem Buch</h3><p>Lektion 1–3 Begrüßung, Verben, Aussprache · 4–6 Stadt, Wünsche, Dorf · 7–9 Essen, Vergangenheit, Reisen · 10–12 Fälle, Einkaufen, Uhrzeit · 13–16 Alltag, Konditional, Restaurant.</p></div>`;
+<div class="card"><h3>🗣️ So lernst du wirklich sprechen</h3><ul>
+<li>Jeden Satz <b>laut</b> nachsprechen, auch wenn niemand zuhört. Leise lesen trainiert nur das Lesen.</li>
+<li>Beim Nachsprechen das <b>Mikrofon</b> nutzen (Chrome). Die App zeigt dir, was sie verstanden hat.</li>
+<li>Bau dir eigene Sätze aus den Kacheln-Wörtern: <i>Ich + Verb + Ding</i>. Fehler sind ok, Hauptsache du redest.</li>
+<li>10–15 Minuten täglich schlagen 2 Stunden einmal pro Woche.</li>
+<li>Ab Stufe 3: Erzähl dir abends in 3 Sätzen, was du heute gemacht hast.</li></ul></div><div class="card"><h3>🗺️ So ist der Pfad aufgebaut</h3><ul>
+<li><b>Stufe 1 · Überleben</b>: die häufigsten Wörter, Begrüßen, Fragen, Zahlen, Bestellen, Hilfe holen.</li>
+<li><b>Stufe 2 · Alltag</b>: Verben für alle Personen, Familie, Zeit, Einkaufen, Wege, Mögen &amp; Wollen.</li>
+<li><b>Stufe 3 · Gespräche</b>: Vergangenheit, Zukunft, Verabreden, Schule &amp; Arbeit, Hobbys, Smalltalk.</li>
+<li><b>Stufe 4 · Fließend sprechen</b>: Meinung sagen, Sätze verbinden, Fälle im Alltag, Telefon, Reisen, Erzählen.</li>
+<li><b>Stufe 5 · Vertiefung &amp; Buch</b>: Extra-Wortschatz und alle 16 Kapitel aus „Colloquial Slovak“.</li></ul><p>Jede Lektion: Wörter → <b>Sätze bauen</b> → <b>Nachsprechen</b>. Wer alle vier Stufen schafft, kann sich im Alltag unterhalten.</p></div>
+<div class="card"><h3>📘 Grammatik aus dem Buch (Kap. 1–16)</h3>${BOOK.map(b=>`<details class="gr"><summary>${b.e} ${b.t}</summary>${b.g}</details>`).join('')}</div>`;
 }
 
+const toks=s=>s.replace(/[?!.,…]/g,'').split(/\s+/).filter(Boolean);
+// Satz aus Wort-Kacheln: Zielwörter + 2–3 Ablenker aus anderen Sätzen
+const tilesHTML=(target,pool)=>{const t=toks(target),tl=t.map(x=>x.toLowerCase()),ex=shuf([...new Set(pool.flatMap(p=>toks(p[0]).map(x=>x.toLowerCase())))].filter(x=>!tl.includes(x))).slice(0,Math.min(3,Math.max(2,Math.round(t.length/2))));
+  return `<div class="ans" id="ans" aria-label="Deine Antwort"></div><div class="bank" id="bank">${shuf([...t,...ex]).map(x=>`<button class="tile2">${esc(x)}</button>`).join('')}</div>`};
+const wireTiles=go=>{const a=$('#ans'),b=$('#bank');a.onclick=b.onclick=e=>{const t=e.target.closest('.tile2');if(!t||a.dataset.lock)return;(t.parentNode===a?b:a).appendChild(t);go.disabled=!a.children.length}};
+const tilesVal=()=>[...$('#ans').children].map(x=>x.textContent).join(' ');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const speakHTML=q=>`<div class="q">Sprich nach</div><div class="big sent">${esc(q.w[0])} <button class="say" data-s="${esc(q.w[0])}" aria-label="Anhören"></button></div><p class="sub2">${esc(q.w[1])}</p>${SR?'<button class="mic" id="mic">● Aufnehmen</button>':'<p class="sub2">Hör zu, sprich den Satz laut nach und tippe dann auf „Gesagt“.</p>'}<div id="heard"></div>`;
+// shortcut: Bewertung per Wortübereinstimmung, keine echte Aussprache-Analyse
+const wireSpeak=(q,go,st)=>{say(q.w[0]);go.disabled=false;go.textContent='Gesagt';if(!SR)return;
+  $('#mic').onclick=()=>{try{const r=new SR();r.lang=LG.bcp;r.interimResults=false;r.maxAlternatives=3;$('#mic').classList.add('rec');$('#mic').textContent='● Ich höre …';
+    r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript),want=toks(norm(q.w[0])),best=Math.max(...alts.map(t=>{const h=toks(norm(t));return want.filter(w=>h.includes(w)).length/want.length}));st.score=best;st.heard=alts[0];$('#heard').innerHTML=`<p class="sub2">Erkannt: „${esc(alts[0])}“</p>`;go.disabled=false};
+    r.onerror=()=>{$('#heard').innerHTML='<p class="sub2">Mikrofon nicht verfügbar. Sprich einfach laut nach.</p>'};r.onend=()=>{const m=$('#mic');if(m){m.classList.remove('rec');m.textContent='● Nochmal aufnehmen'}go.disabled=false};r.start()}catch(e){go.disabled=false}}};
 function lesson(ui){
   $('#nav').classList.add('hidden');
-  let Q=shuf(LS[ui].w.flatMap((w,i)=>[{w,k:'sk2de'},{w,k:'de2sk'},{w,k:'type'}]));
+  const L0=LS[ui],hasS=L0.s&&L0.s.length,pool=U[L0.u].s||[];
+  // Erst Wörter, dann Sätze bauen und nachsprechen
+  let Q=[...shuf(L0.w.flatMap(w=>hasS?[{w,k:'de2sk'},{w,k:Math.random()<.5?'sk2de':'type'}]:[{w,k:'sk2de'},{w,k:'de2sk'},{w,k:'type'}])),...shuf(hasS?L0.s.map(w=>({w,k:'build'})):[]),...(hasS?L0.s.map(w=>({w,k:'speak'})):[])];
   const total=Q.length;let hearts=5,right=0,idx=0,sel=null,ans=false;hud(hearts);
   const next=()=>{
     if(!Q.length||hearts<=0)return end();
@@ -467,24 +586,31 @@ function lesson(ui){
       const un=srt(U[LS[ui].u].w.filter(ok2));
       const wrong=un.concat(srt(ALL.filter(a=>ok2(a)&&!un.includes(a)))).slice(0,3);
       const o=shuf([q.w,...wrong]);
-      body=`<div class="q">${fromSk?'Was heißt das auf Deutsch?':'Wie sagt man das auf Slowakisch?'}</div><div class="big">${esc(fromSk?q.w[0]:q.w[1])} ${fromSk?'<button class="say" data-s="'+esc(q.w[0])+'">🔊</button>':''}</div><div class="opts">${o.map((a,i)=>`<button class="opt" data-v="${esc(a[ci])}">${esc(a[ci])}</button>`).join('')}</div>`;
-    }else body=`<div class="q">Schreibe auf Slowakisch</div><div class="big">${esc(q.w[1])}</div><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Slowakisch tippen"><small style="color:var(--mute)">Akzente sind optional, aber lerne sie mit.</small>`;
+      body=`<div class="q">${fromSk?'Was heißt das auf Deutsch?':'Wie sagt man das auf '+LG.name+'?'}</div><div class="big">${esc(fromSk?q.w[0]:q.w[1])} ${fromSk?'<button class="say" data-s="'+esc(q.w[0])+'">🔊</button>':''}</div><div class="opts">${o.map((a,i)=>`<button class="opt" data-v="${esc(a[ci])}">${esc(a[ci])}</button>`).join('')}</div>`;
+    }else if(q.k==='build')body=`<div class="q">Bilde den Satz auf ${LG.name}</div><div class="big sent">${esc(q.w[1])}</div>${tilesHTML(q.w[0],pool)}`;
+    else if(q.k==='speak')body=speakHTML(q);
+    else body=`<div class="q">Schreibe auf ${LG.name}</div><div class="big">${esc(q.w[1])}</div><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LG.name} tippen"><small style="color:var(--mute)">Akzente sind optional, aber lerne sie mit.</small>`;
     main.innerHTML=`<div class="lesson"><div class="lh"><button class="x" id="x" aria-label="Beenden">✕</button><div class="bar"><i style="width:${Math.min(100,done/total*100)}%"></i></div></div>${body}<div id="fb"></div><button class="btn" id="go" disabled>Prüfen</button></div>`;
     $('#x').onclick=()=>tab('learn');
     main.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.s));
     const go=$('#go');
-    if(q.k==='type'){const t=$('#ti');t.focus();t.oninput=()=>go.disabled=!t.value.trim();t.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+    const st={};
+    if(q.k==='build')wireTiles(go);
+    else if(q.k==='speak')wireSpeak(q,go,st);
+    else if(q.k==='type'){const t=$('#ti');t.focus();t.oninput=()=>go.disabled=!t.value.trim();t.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
     else main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;main.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;go.disabled=false});
     go.onclick=()=>{
       if(ans){Q.shift();return next()}
       ans=true;let ok,given;
       if(q.k==='type'){given=$('#ti').value;ok=norm(given)===norm(q.w[0]);$('#ti').disabled=true}
+      else if(q.k==='build'){$('#ans').dataset.lock=1;ok=norm(tilesVal())===norm(q.w[0])}
+      else if(q.k==='speak')ok=true;
       else{given=sel;ok=given===q.w[q.k==='sk2de'?1:0]}
       const exact=q.k==='type'&&ok&&given.trim()!==q.w[0];
-      if(ok){right++;S.xp+=10;if(!q.retry)q.counted=1}else{Q.push({w:q.w,k:q.k==='type'?'type':'sk2de',retry:1})}
+      if(ok){right++;S.xp+=10;if(!q.retry)q.counted=1}else{Q.push({w:q.w,k:q.k==='de2sk'?'sk2de':q.k,retry:1})}
       if(ok&&q.retry)right--;
       hud(hearts);save();
-      $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" style="display:flex;gap:10px;align-items:center">${cat(ok?'s':'x',52)}<div>${ok?(exact?'Fast richtig!':'Richtig!'):'Nicht ganz.'}<small>${esc(q.w[0])} = ${esc(q.w[1])}</small></div></div>`;
+      $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" style="display:flex;gap:10px;align-items:center">${cat(ok?'s':'x',52)}<div>${q.k==='speak'?(st.score==null?'Gut gemacht!':st.score>=.6?'Super ausgesprochen!':'Gut versucht, hör nochmal genau hin.'):ok?(exact?'Fast richtig!':'Richtig!'):'Nicht ganz.'}<small>${esc(q.w[0])} = ${esc(q.w[1])}</small></div></div>`;
       if(!ok||exact){}
       say(q.w[0]);
       go.textContent=hearts<=0?'Weiter':'Weiter';go.className='btn '+(ok?'ok':'bad');
@@ -501,7 +627,7 @@ function lesson(ui){
 }
 function quiz(){
   const done=LS.map((l,i)=>[l,i]).filter(([l,i])=>S.l[K(i)]);
-  const words=done.flatMap(([l])=>l.w);
+  const words=done.flatMap(([l])=>l.w),sents=done.flatMap(([l])=>l.s||[]);
   const units=[...new Set(done.map(([l])=>l.u))].filter(u=>U[u].q);
   const gq=units.flatMap(u=>U[u].q.map(g=>({g,u})));
   if(!words.length){main.innerHTML=talk('Schließe zuerst eine Lektion ab. Danach frage ich dich hier alles ab, was du schon gelernt hast.','o');return}
@@ -514,7 +640,8 @@ function quiz(){
     if(blitz)Q=shuf([...gq,...words.map(w=>({w,k:Math.random()<.5?'sk2de':'de2sk'}))]);
     else if(n==='g')Q=shuf(gq);
     else{n=+n;const ng=Math.min(gq.length,Math.round(n/2));
-      Q=shuf([...shuf(gq).slice(0,ng),...shuf(words).slice(0,n-ng).map(w=>({w,k:['sk2de','de2sk','type'][Math.random()*3|0]}))])}
+      const ns=Math.min(sents.length,Math.round(n/3));
+      Q=shuf([...shuf(gq).slice(0,Math.min(ng,n-ns)),...shuf(sents).slice(0,ns).map(w=>({w,k:'build'})),...shuf(words).slice(0,n).map(w=>({w,k:['sk2de','de2sk','type'][Math.random()*3|0]}))]).slice(0,n)}
     const total=Q.length,wrong=[];let idx=0,right=0;
     $('#nav').classList.add('hidden');
     if(blitz)tm=setInterval(()=>{left--;const t=$('#tm');if(t){t.textContent='⚡ '+left+'s';t.classList.toggle('hot',left<=10);t.previousElementSibling.firstChild.style.width=left/60*100+'%'}if(left<=0){clearInterval(tm);end()}},1000);
@@ -523,20 +650,23 @@ function quiz(){
       const q=Q[idx];let sel=null,ans=false,body,correct,info;
       if(q.g){correct=q.g[1];info=q.g[5];
         body=`<div class="q">Was ist richtig?</div><div class="big" style="font-size:24px">${esc(q.g[0])}</div><div class="opts">${shuf(q.g.slice(1,5)).map(a=>`<button class="opt" data-v="${esc(a)}">${esc(a)}</button>`).join('')}</div>`}
+      else if(q.k==='build'){correct=q.w[0];info=q.w[0]+' = '+q.w[1];body=`<div class="q">Bilde den Satz auf ${LG.name}</div><div class="big sent">${esc(q.w[1])}</div>${tilesHTML(q.w[0],sents)}`}
       else if(q.k!=='type'){const ci=q.k==='sk2de'?1:0;correct=q.w[ci];info=q.w[0]+' = '+q.w[1];
         const pool=words.length>=4?words:ALL,o=shuf([q.w,...shuf(pool.filter(a=>a[ci]!==q.w[ci])).slice(0,3)]);
-        body=`<div class="q">${ci?'Was heißt das auf Deutsch?':'Wie sagt man das auf Slowakisch?'}</div><div class="big">${esc(q.w[1-ci])}</div><div class="opts">${o.map(a=>`<button class="opt" data-v="${esc(a[ci])}">${esc(a[ci])}</button>`).join('')}</div>`}
+        body=`<div class="q">${ci?'Was heißt das auf Deutsch?':'Wie sagt man das auf '+LG.name+'?'}</div><div class="big">${esc(q.w[1-ci])}</div><div class="opts">${o.map(a=>`<button class="opt" data-v="${esc(a[ci])}">${esc(a[ci])}</button>`).join('')}</div>`}
       else{correct=q.w[0];info=q.w[0]+' = '+q.w[1];
-        body=`<div class="q">Schreibe auf Slowakisch</div><div class="big">${esc(q.w[1])}</div><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Slowakisch tippen">`}
+        body=`<div class="q">Schreibe auf ${LG.name}</div><div class="big">${esc(q.w[1])}</div><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LG.name} tippen">`}
       main.innerHTML=`<div class="lesson"><div class="lh"><button class="x" id="x" aria-label="Beenden">✕</button>${blitz?`<div class="bar"><i style="width:${left/60*100}%"></i></div><b id="tm">⚡ ${left}s</b>`:`<div class="bar"><i style="width:${idx/total*100}%"></i></div><b>${idx+1}/${total}</b>`}</div>${body}<div id="fb"></div><button class="btn" id="go" disabled>Prüfen</button></div>`;
       $('#x').onclick=()=>{clearInterval(tm);tab('quiz')};
       const go=$('#go'),ti=$('#ti');
       if(ti){ti.focus();ti.oninput=()=>go.disabled=!ti.value.trim();ti.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+      else if(q.k==='build')wireTiles(go);
       else main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;main.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;go.disabled=false});
       go.onclick=()=>{
         if(ans){idx++;return next()}
         ans=true;
-        const ok=ti?norm(ti.value)===norm(correct):sel===correct;
+        if(q.k==='build')$('#ans').dataset.lock=1;
+        const ok=q.k==='build'?norm(tilesVal())===norm(correct):ti?norm(ti.value)===norm(correct):sel===correct;
         if(ti)ti.disabled=true;
         if(ok){right++;S.xp+=10}else wrong.push(q.g?q.g[0]+' → '+q.g[1]:info);
         save();hud();
@@ -612,7 +742,7 @@ function intro(i){
   <h1>${esc(u.t.replace(/^.*?: /,''))}</h1><p class="sub">${NOTES[l.u]||''}</p>
   ${u.g?`<details class="gr"${l.n?'':' open'}><summary>Gramatika aus dem Buch</summary>${u.g}</details>`:''}
   <div class="ut" style="margin:8px 0 -8px">Slovíčka · ${l.w.length}</div>
-  <div class="vl">${l.w.map(wrow).join('')}</div>
+  <div class="vl">${l.w.map(wrow).join('')}</div>${l.s&&l.s.length?`<div class="ut" style="margin:8px 0 -8px">Vety · ${l.s.length} Sätze</div><div class="vl sents">${l.s.map(wrow).join('')}</div>`:''}
   <button class="btn" id="go">Cvičiť</button></div>`;
   $('#x').onclick=()=>tab('learn');$('#go').onclick=()=>lesson(i);
   main.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.s));
@@ -772,6 +902,16 @@ textarea.in{resize:vertical;min-height:110px}
 .card ul{padding-left:18px;margin:0}.card li{margin:6px 0;line-height:1.45}.card li::marker{color:var(--red)}
 .empty{color:var(--mute);text-align:center;margin:30px 0}
 .end{padding-top:24px}.end p{color:var(--mute)}
+
+.big.sent{font-size:clamp(22px,6.5vw,30px);line-height:1.2;letter-spacing:-.01em}
+.sub2{margin:0;color:var(--mute)}
+.ans{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:10px 0;border-bottom:2px solid var(--ink);background:repeating-linear-gradient(transparent 0 52px,#14121222 52px 54px)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:6px}
+.tile2{font:600 17px Inter,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:9px 13px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;transition:transform .08s}
+.tile2:active{transform:translate(2px,2px);box-shadow:none}.ans .tile2{background:var(--y)}
+.mic{align-self:center;font:700 15px 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);border-radius:999px;padding:14px 22px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.mic.rec{animation:pulse2 .6s infinite alternate}
+.vl.sents b{font-size:16px;font-weight:600;font-family:Inter,sans-serif;letter-spacing:0}.vl.sents small{display:none}
 </style>
 <div id="combo" aria-live="polite"></div>
 <script>

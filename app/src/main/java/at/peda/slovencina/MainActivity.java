@@ -36,7 +36,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
   }
 
   @Override public void onInit(int status) {
-    if (status == TextToSpeech.SUCCESS) ttsOk = tts.setLanguage(new Locale("sk", "SK")) >= 0;
+    if (status == TextToSpeech.SUCCESS) ttsOk = tts.setLanguage(getPackageName().endsWith("cestina") ? new Locale("cs", "CZ") : new Locale("sk", "SK")) >= 0;
   }
 
   public class Bridge {
